@@ -1,0 +1,10 @@
+body {
+  font-family: var(--font-primary);
+}
+
+button,
+input,
+textarea,
+select {
+  font-family: inherit;
+}
