@@ -1,8 +1,34 @@
 ---
 import Layout from "../../layouts/Layout.astro";
 import Hero from "../../components/Hero.astro";
+import HowItWorks from "../../components/HowItWorks.astro";
+import IntroSection from "../../components/IntroSection.astro";
 ---
 
 <Layout>
   <Hero eyebrow="TIL LEVERANDØRER" headingBold="Giv" headingRegular="Lad dine restmaterialer blive en ressource for andre virksomheder frem for at ende som affald." buttonText="TILBYD MATERIALER" buttonHref="/materialer" />
+  <HowItWorks
+    steps={[
+      {
+        title: "TILBYD",
+        description: "restmaterialer fra din virksomheds produktion.",
+      },
+      {
+        title: "FORBIND",
+        description: "dine restmaterialer med virksomheder, der kan bruge dem.",
+      },
+      {
+        title: "SKAB VÆRDI",
+        description: "af eksisterende materialer frem for at kassere dem.",
+      },
+    ]}
+  />
+  <IntroSection
+    headingBold="DIT OVERSKUD"
+    headingRegular="ANDRES RESSOURCE"
+    description={`Hver dag går værdifulde materialer til spilde i produktionen, selvom de kan bruges i nye sammenhænge. Hos WeUpcycl hjælper vi din virksomhed med at finde aftagere til de materialer, der bliver tilovers.
+Sammen skaber vi nye muligheder for dine restmaterialer, reducerer affald og gør cirkularitet til en del af din forretning.`}
+    buttonText="BLIV LEVERANDØR"
+    buttonHref="/supplier/kontakt"
+  />
 </Layout>

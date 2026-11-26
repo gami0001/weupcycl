@@ -13,6 +13,9 @@
   --font-weight-regular: 400;
   --font-weight-semibold: 600;
 
+  /* Line height */
+  --line-height-p: 1.6;
+
   /* ==== Spacing ==== */
   --space-3xs: clamp(0.3125rem, 0.3125rem + 0vw, 0.3125rem);
   --space-2xs: clamp(0.5625rem, 0.5313rem + 0.125vw, 0.625rem);

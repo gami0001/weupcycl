@@ -1,11 +1,15 @@
 ---
 import Button from "./Button.astro";
-
+import { fetchData } from "../lib/supabase.js";
 const { eyebrow, headingBold, headingRegular, description, buttonText, buttonHref } = Astro.props;
+
+const images = await fetchData("website_images?name=eq.hero&select=*");
+
+const heroImage = images[0];
 ---
 
 <section class="hero">
-  <img src="/heroimg.webp" alt="" />
+  <img src={heroImage?.image_url} alt={heroImage?.alt_text ?? ""} />
 
   <div class="hero-content">
     <span class="eyebrow">{eyebrow}</span>

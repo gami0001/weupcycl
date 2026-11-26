@@ -15,7 +15,7 @@ const { variant = "primary", href = "/" } = Astro.props;
     font-family: inherit;
     font-size: 14px;
     font-weight: 600;
-    color: var(--color-primary);
+
     text-decoration: none;
     border: 2px solid transparent;
     cursor: pointer;
@@ -25,15 +25,24 @@ const { variant = "primary", href = "/" } = Astro.props;
   .primary {
     background-color: var(--color-tertiary);
     border-color: var(--color-tertiary);
+    color: var(--color-primary);
   }
 
   .secondary {
     background-color: transparent;
     border-color: var(--color-tertiary);
+    color: var(--color-tertiary);
   }
 
   .tertiary {
     background-color: transparent;
     border-color: var(--color-secondary);
+    color: var(--color-primary);
+  }
+
+  .quaternary {
+    background-color: transparent;
+    border-color: var(--color-tertiary);
+    color: var(--color-primary);
   }
 </style>
