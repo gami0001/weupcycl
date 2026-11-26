@@ -1,15 +1,17 @@
 :root {
+  /* Font  */
   --font-primary: "Poppins", sans-serif;
 
-  --step-xs: clamp(0.6875rem, 0.65rem + 0.15vw, 0.8125rem);
-  --step-sm: clamp(0.75rem, 0.68rem + 0.2vw, 0.875rem);
-  --step-md: clamp(0.84375rem, 0.76rem + 0.45vw, 1.0625rem);
-  --step-base: clamp(0.9375rem, 0.7143rem + 0.7143vw, 1.25rem);
-  --step-md-lg: clamp(1rem, 0.88rem + 0.8vw, 1.4rem);
-  --step-lg: clamp(1.25rem, 1.0227rem + 1.1364vw, 1.875rem);
-  --step-xl: clamp(1.65rem, 1.2rem + 1vw, 2rem);
-  --step-2xl: clamp(1.8rem, 1.45rem + 1.15vw, 2.2rem);
-  --step-3xl: clamp(2.2rem, 1.8rem + 1.8vw, 3rem);
+  /* Font sizes */
+  --font-size-h1: 48px;
+  --font-size-h2: 30px;
+  --font-size-h3: 16px;
+  --font-size-p: 16px;
+  --font-size-a: 16px;
+
+  /* Font weights */
+  --font-weight-regular: 400;
+  --font-weight-semibold: 600;
 
   /* ==== Spacing ==== */
   --space-3xs: clamp(0.3125rem, 0.3125rem + 0vw, 0.3125rem);
@@ -25,6 +27,7 @@
   --space-5xl: clamp(10.75rem, 10.5rem + 1.8vw, 11.75rem);
 
   /* ==== Colors ==== */
-  --color-secondary: #bf1e2d;
-  --color-tertiary: #011138;
+  --color-primary: #220004;
+  --color-secondary: #470008;
+  --color-tertiary: #cddb8b;
 }
