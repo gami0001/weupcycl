@@ -1,0 +1,30 @@
+:root {
+  --font-primary: "Poppins", sans-serif;
+
+  --step-xs: clamp(0.6875rem, 0.65rem + 0.15vw, 0.8125rem);
+  --step-sm: clamp(0.75rem, 0.68rem + 0.2vw, 0.875rem);
+  --step-md: clamp(0.84375rem, 0.76rem + 0.45vw, 1.0625rem);
+  --step-base: clamp(0.9375rem, 0.7143rem + 0.7143vw, 1.25rem);
+  --step-md-lg: clamp(1rem, 0.88rem + 0.8vw, 1.4rem);
+  --step-lg: clamp(1.25rem, 1.0227rem + 1.1364vw, 1.875rem);
+  --step-xl: clamp(1.65rem, 1.2rem + 1vw, 2rem);
+  --step-2xl: clamp(1.8rem, 1.45rem + 1.15vw, 2.2rem);
+  --step-3xl: clamp(2.2rem, 1.8rem + 1.8vw, 3rem);
+
+  /* ==== Spacing ==== */
+  --space-3xs: clamp(0.3125rem, 0.3125rem + 0vw, 0.3125rem);
+  --space-2xs: clamp(0.5625rem, 0.5313rem + 0.125vw, 0.625rem);
+  --space-xs: clamp(0.875rem, 0.8438rem + 0.125vw, 0.9375rem);
+  --space-s: clamp(1.125rem, 1.0625rem + 0.25vw, 1.25rem);
+  --space-m: clamp(1.6875rem, 1.5938rem + 0.375vw, 1.875rem);
+  --space-l: clamp(2.25rem, 2.125rem + 0.5vw, 2.5rem);
+  --space-xl: clamp(3.375rem, 3.1875rem + 0.75vw, 3.75rem);
+  --space-2xl: clamp(4.5rem, 4.25rem + 1vw, 5rem);
+  --space-3xl: clamp(6.75rem, 6.375rem + 1.5vw, 7.5rem);
+  --space-4xl: clamp(10rem, 9.5rem + 2vw, 11rem);
+  --space-5xl: clamp(10.75rem, 10.5rem + 1.8vw, 11.75rem);
+
+  /* ==== Colors ==== */
+  --color-secondary: #bf1e2d;
+  --color-tertiary: #011138;
+}
