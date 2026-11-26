@@ -1,8 +1,35 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import Hero from "../components/Hero.astro";
+import HowItWorks from "../components/HowItWorks.astro";
+import IntroSection from "../components/IntroSection.astro";
 ---
 
 <Layout>
   <Hero eyebrow="TIL KØBERE" headingBold="FIND" headingRegular="DIT NÆSTE MATERIALE" description="Gå på opdagelse i industrielle restmaterialer til dit næste projekt." buttonText="UDFORSK MATERIALER" buttonHref="/materialer" />
+  <HowItWorks
+    steps={[
+      {
+        title: "FIND",
+        description: "restmaterialer fra produktionsvirksomheder.",
+      },
+      {
+        title: "FORBIND",
+        description: "tilgængelige materialer med virksomheder, der kan bruge dem.",
+      },
+      {
+        title: "GENANVEND",
+        description: "eksisterende ressourcer frem for at producere nye.",
+      },
+    ]}
+  />
+
+  <IntroSection
+    headingBold="NYE MULIGHEDER"
+    headingRegular="ANDRES RESSOURCER"
+    description={`Alle materialer har potentiale ud over deres oprindelige formål. Vi gør industrielle restmaterialer tilgængelige for virksomheder, der ønsker at skabe, designe og producere med eksisterende ressourcer.
+Sammen giver vi oversete materialer ny værdi og skaber muligheder for fremtidens projekter.`}
+    buttonText="udforsk materialer"
+    buttonHref="/materialer"
+  />
 </Layout>

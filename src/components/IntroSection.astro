@@ -1,0 +1,68 @@
+---
+import Button from "./Button.astro";
+
+const { headingBold, headingRegular, description, buttonText, buttonHref } = Astro.props;
+---
+
+<section class="intro-section">
+  <div class="intro-content">
+    <h2>
+      <strong>{headingBold}</strong> {headingRegular}
+    </h2>
+
+    <p>{description}</p>
+
+    <Button variant="primary" href={buttonHref}>
+      {buttonText}
+    </Button>
+  </div>
+
+  <img class="intro-image" src="/intro_sec_img.webp" alt="materialer" />
+</section>
+
+<style>
+  .intro-section {
+    position: relative;
+    background-color: var(--color-secondary);
+    color: white;
+    padding: 60px 3%;
+    overflow: visible;
+  }
+
+  .intro-content {
+    width: 55%;
+    max-width: 600px;
+  }
+
+  h2 {
+    margin: 0 0 24px;
+  }
+
+  p {
+    margin: 0 0 24px;
+    white-space: pre-line;
+  }
+
+  .intro-image {
+    position: absolute;
+    right: 0;
+    top: 16px;
+    width: 32.5%;
+    height: auto;
+    z-index: 2;
+  }
+
+  @media (max-width: 768px) {
+    .intro-content {
+      width: 100%;
+    }
+
+    .intro-image {
+      position: relative;
+      bottom: auto;
+      width: 100%;
+      display: block;
+      margin-top: 24px;
+    }
+  }
+</style>

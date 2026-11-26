@@ -1,0 +1,71 @@
+---
+interface Props {
+  steps: {
+    title: string;
+    description: string;
+  }[];
+}
+
+const { steps } = Astro.props;
+---
+
+<section class="how-it-works">
+  <h2>
+    <strong>SÅDAN</strong> FUNGERER DET
+  </h2>
+
+  <div class="steps">
+    {steps.map((step, index) => (
+      <article class="step">
+        <span class="step-number">0{index + 1} –</span>
+
+        <h3>{step.title}</h3>
+        <p>{step.description}</p>
+      </article>
+    ))}
+  </div>
+</section>
+
+<style>
+  .how-it-works {
+    padding: 100px 3% 100px;
+    color: var(--color-primary);
+  }
+
+  h2 {
+    text-align: center;
+    margin: 0 0 55px;
+  }
+
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 40px;
+  }
+
+  .step-number {
+    display: block;
+    font-size: var(--font-size-p);
+    font-weight: var(--font-weight-regular);
+    border-bottom: 1px solid var(--color-primary);
+    padding-bottom: 12px;
+    color: var(--color-secondary);
+  }
+
+  h3 {
+    margin: 20px 0 16px;
+  }
+
+  p {
+    margin: 0;
+    color: var(--color-primary);
+    line-height: 1.5;
+  }
+
+  @media (max-width: 768px) {
+    .steps {
+      grid-template-columns: 1fr;
+      gap: 32px;
+    }
+  }
+</style>
