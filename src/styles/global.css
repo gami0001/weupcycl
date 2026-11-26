@@ -1,10 +1,35 @@
 body {
   font-family: var(--font-primary);
+  color: var(--color-primary);
+  font-weight: var(--font-weight-regular);
+  margin: 0;
 }
 
-button,
-input,
-textarea,
-select {
-  font-family: inherit;
+h1 {
+  font-size: var(--font-size-h1);
+  font-weight: var(--font-weight-regular);
+}
+
+h2 {
+  font-size: var(--font-size-h2);
+  font-weight: var(--font-weight-regular);
+}
+
+h3 {
+  font-size: var(--font-size-h3);
+  font-weight: var(--font-weight-semibold);
+}
+
+p {
+  font-size: var(--font-size-p);
+  font-weight: var(--font-weight-regular);
+}
+
+a {
+  font-size: var(--font-size-a);
+  font-weight: var(--font-weight-semibold);
+}
+
+strong {
+  font-weight: var(--font-weight-semibold);
 }

@@ -1,18 +1,8 @@
 ---
 import Layout from "../layouts/Layout.astro";
+import Hero from "../components/Hero.astro";
 ---
 
 <Layout>
-  <section class="hero">
-    <img src="/images/heroimg.webp" alt="WeUpcycl hero" />
-  </section>
+  <Hero eyebrow="TIL KØBERE" headingBold="FIND" headingRegular="DIT NÆSTE MATERIALE" description="Gå på opdagelse i industrielle restmaterialer til dit næste projekt." buttonText="UDFORSK MATERIALER" buttonHref="/materialer" />
 </Layout>
-
-<style>
-  .hero img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-  }
-</style>
