@@ -1,0 +1,198 @@
+---
+import Button from "./Button.astro";
+import { fetchData } from "../lib/supabase.js";
+
+const images = await fetchData("website_images?name=eq.logo&select=*");
+
+const logo = images[0];
+
+const path = Astro.url.pathname;
+
+const isHome = path === "/" || path === "/supplier" || path === "/supplier/";
+
+const isSupplier = path.startsWith("/supplier");
+
+const links = isSupplier
+  ? [
+      { href: "/supplier/", label: "Forside" },
+      { href: "/supplier/kontakt", label: "Tilbyd materialer" },
+      { href: "/supplier/om-os", label: "Om os" },
+      { href: "/supplier/galleri", label: "Galleri" },
+      { href: "/supplier/kontakt", label: "Kontakt" },
+    ]
+  : [
+      { href: "/", label: "Forside" },
+      { href: "/materialer", label: "Materialer" },
+      { href: "/om-os", label: "Om os" },
+      { href: "/galleri", label: "Galleri" },
+      { href: "/kontakt", label: "Kontakt" },
+    ];
+---
+
+<header class:list={["header", { transparent: isHome }]}>
+  <a href={isSupplier ? "/supplier/" : "/"}>
+    <img class="logo" src={logo?.image_url} alt={logo?.alt_text || "WeUpcycl"} />
+  </a>
+
+  <nav>
+    <Button variant="secondary" href={isSupplier ? "/" : "/supplier/"}>
+      {isSupplier ? "Køb materialer" : "Sælg dine materialer"}
+    </Button>
+
+    <Button variant="primary" href={isSupplier ? "/supplier/kontakt" : "/materialer"}>
+      {isSupplier ? "Tilbyd materialer" : "Materialer"}
+    </Button>
+
+    <button class="menu-button" aria-label="Åbn menu" aria-expanded="false" aria-controls="main-menu">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+    <ul class="menu" id="main-menu">
+      {links.map((link) => (
+        <li>
+          <a href={link.href}>{link.label}</a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+</header>
+
+<style>
+  .header {
+    position: relative;
+    width: 100%;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 3%;
+    background-color: var(--color-secondary);
+    z-index: 10;
+  }
+
+  .transparent {
+    position: absolute;
+    top: 0;
+    left: 0;
+    background-color: transparent;
+  }
+
+  .logo {
+    width: 150px;
+    height: auto;
+    display: block;
+  }
+
+  nav {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .menu-button {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 48px;
+    height: 40px;
+    padding: 0;
+    background: none;
+    border: none;
+    cursor: pointer;
+  }
+
+  .menu-button span {
+    display: block;
+    width: 100%;
+    height: 4px;
+    background-color: var(--color-tertiary);
+  }
+
+  .menu-button {
+    position: relative;
+    z-index: 20;
+  }
+
+  .menu-button span {
+    transition: 0.3s ease;
+  }
+
+  .menu-button.active span:nth-child(1) {
+    transform: translateY(18px) rotate(45deg);
+  }
+
+  .menu-button.active span:nth-child(2) {
+    opacity: 0;
+  }
+
+  .menu-button.active span:nth-child(3) {
+    transform: translateY(-18px) rotate(-45deg);
+  }
+
+  .menu {
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 30px;
+
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    background-color: var(--color-secondary);
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+
+    transition:
+      opacity 0.3s ease,
+      visibility 0.3s ease;
+  }
+
+  nav.active .menu {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+  }
+
+  .menu a {
+    color: var(--color-tertiary);
+    text-decoration: none;
+    font-size: var(--font-size-h2);
+  }
+</style>
+<script>
+  const burger = document.querySelector(".menu-button");
+  const nav = document.querySelector("nav");
+  const menu = document.querySelector(".menu");
+
+  burger?.addEventListener("click", burgerClick);
+
+  function burgerClick() {
+    burger?.classList.toggle("active");
+    nav?.classList.toggle("active");
+
+    const isOpen = burger?.classList.contains("active");
+
+    burger?.setAttribute("aria-expanded", String(isOpen));
+    burger?.setAttribute("aria-label", isOpen ? "Luk menu" : "Åbn menu");
+  }
+
+  menu?.addEventListener("click", menuClick);
+
+  function menuClick() {
+    burger?.classList.remove("active");
+    nav?.classList.remove("active");
+
+    burger?.setAttribute("aria-expanded", "false");
+    burger?.setAttribute("aria-label", "Åbn menu");
+  }
+</script>
