@@ -1,7 +1,11 @@
 ---
 import Button from "./Button.astro";
+import { fetchData } from "../lib/supabase.js";
 
 const { headingBold, headingRegular, description, buttonText, buttonHref } = Astro.props;
+const images = await fetchData("website_images?name=eq.intro&select=*");
+
+const introImage = images[0];
 ---
 
 <section class="intro-section">
@@ -17,7 +21,7 @@ const { headingBold, headingRegular, description, buttonText, buttonHref } = Ast
     </Button>
   </div>
 
-  <img class="intro-image" src="/intro_sec_img.webp" alt="materialer" />
+  <img class="intro-image" src={introImage?.image_url} alt={introImage?.alt_text ?? ""} />
 </section>
 
 <style>
