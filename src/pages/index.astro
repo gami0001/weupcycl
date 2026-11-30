@@ -3,10 +3,11 @@ import Layout from "../layouts/Layout.astro";
 import Hero from "../components/Hero.astro";
 import HowItWorks from "../components/HowItWorks.astro";
 import IntroSection from "../components/IntroSection.astro";
+import Projects from "../components/Projects.astro";
 ---
 
 <Layout>
-  <Hero eyebrow="TIL KØBERE" headingBold="FIND" headingRegular="DIT NÆSTE MATERIALE" description="Gå på opdagelse i industrielle restmaterialer til dit næste projekt." buttonText="UDFORSK MATERIALER" buttonHref="/materialer" />
+  <Hero eyebrow="TIL KØBERE" headingBold="FIND" headingRegular="DIT NÆSTE MATERIALE" description="Gå på opdagelse i industrielle restmaterialer til dit næste projekt." buttonText="udforsk materialer" buttonHref="/materialer" />
   <HowItWorks
     steps={[
       {
@@ -32,4 +33,6 @@ Sammen giver vi oversete materialer ny værdi og skaber muligheder for fremtiden
     buttonText="udforsk materialer"
     buttonHref="/materialer"
   />
+
+  <Projects />
 </Layout>
