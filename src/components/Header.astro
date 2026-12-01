@@ -58,7 +58,7 @@ const links = isSupplier
     </ul>
   </nav>
 </header>
-
+{!isHome && <div class="header-placeholder"></div>}
 <style>
   .header {
     position: relative;
@@ -168,8 +168,42 @@ const links = isSupplier
     text-decoration: none;
     font-size: var(--font-size-h2);
   }
+  .header.scroll-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    background-color: var(--color-secondary);
+    transform: translateY(-100%);
+    opacity: 0;
+    pointer-events: none;
+
+    transition:
+      transform 0.3s ease,
+      opacity 0.3s ease;
+  }
+
+  .header.transparent.scroll-header {
+    background-color: var(--color-quaternary);
+  }
+  .header.scroll-header.visible {
+    transform: none;
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .transparent.scroll-header .logo {
+    filter: brightness(0) saturate(100%);
+  }
+  .header-placeholder {
+    display: none;
+  }
+
+  .header.scroll-header + .header-placeholder {
+    display: block;
+  }
 </style>
 <script>
+  // Burgermenu
   const burger = document.querySelector(".menu-button");
   const nav = document.querySelector("nav");
   const menu = document.querySelector(".menu");
@@ -184,15 +218,53 @@ const links = isSupplier
 
     burger?.setAttribute("aria-expanded", String(isOpen));
     burger?.setAttribute("aria-label", isOpen ? "Luk menu" : "Åbn menu");
+    document.body.style.overflow = isOpen ? "hidden" : "";
   }
 
   menu?.addEventListener("click", menuClick);
 
   function menuClick() {
+    document.body.style.overflow = "";
     burger?.classList.remove("active");
     nav?.classList.remove("active");
 
     burger?.setAttribute("aria-expanded", "false");
     burger?.setAttribute("aria-label", "Åbn menu");
   }
+
+  // Scroll-header
+  const header = document.querySelector(".header") as HTMLElement;
+  const placeholder = document.querySelector(".header-placeholder") as HTMLElement;
+
+  let lastScroll = window.scrollY;
+
+  const headerHeight = header.offsetHeight;
+
+  if (placeholder) {
+    placeholder.style.height = `${headerHeight}px`;
+  }
+
+  window.addEventListener("scroll", () => {
+    const currentScroll = window.scrollY;
+
+    if (nav?.classList.contains("active")) {
+      lastScroll = currentScroll;
+      return;
+    }
+
+    if (currentScroll <= headerHeight) {
+      header.classList.remove("visible");
+      header.classList.remove("scroll-header");
+    } else {
+      header.classList.add("scroll-header");
+
+      if (currentScroll < lastScroll) {
+        header.classList.add("visible");
+      } else if (currentScroll > lastScroll) {
+        header.classList.remove("visible");
+      }
+    }
+
+    lastScroll = currentScroll;
+  });
 </script>
