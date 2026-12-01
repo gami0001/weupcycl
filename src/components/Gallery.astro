@@ -1,0 +1,454 @@
+---
+import { fetchData } from "../lib/supabase.js";
+const images = await fetchData("website_images?name=in.(better_weather2,better_weather3,unfold_collection1,unfold_collection2,unfold_collection3,kostbart2,kostbart3,auto_genbrug,auto_genbrug2,auto_genbrug3,auto_genbrug4,better_weather,better_weather2_2,better_weather3_2,the_stool,the_stool2,the_stool3,gummikork1,gummikork2,gummikork3)&select=*");
+
+const betterWeather2 = images.find((img: { name: string }) => img.name === "better_weather2");
+
+const betterWeather3 = images.find((img: { name: string }) => img.name === "better_weather3");
+const unfoldCollection1 = images.find((img: { name: string }) => img.name === "unfold_collection1");
+
+const unfoldCollection2 = images.find((img: { name: string }) => img.name === "unfold_collection2");
+
+const unfoldCollection3 = images.find((img: { name: string }) => img.name === "unfold_collection3");
+const kostbart2 = images.find((img: { name: string }) => img.name === "kostbart2");
+
+const kostbart3 = images.find((img: { name: string }) => img.name === "kostbart3");
+const autoGenbrug = images.find((img: { name: string }) => img.name === "auto_genbrug");
+
+const autoGenbrug2 = images.find((img: { name: string }) => img.name === "auto_genbrug2");
+const autoGenbrug3 = images.find((img: { name: string }) => img.name === "auto_genbrug3");
+const autoGenbrug4 = images.find((img: { name: string }) => img.name === "auto_genbrug4");
+const betterWeather = images.find((img: { name: string }) => img.name === "better_weather");
+const betterWeather2_2 = images.find((img: { name: string }) => img.name === "better_weather2_2");
+const betterWeather3_2 = images.find((img: { name: string }) => img.name === "better_weather3_2");
+const theStool = images.find((img: { name: string }) => img.name === "the_stool");
+const theStool2 = images.find((img: { name: string }) => img.name === "the_stool2");
+const theStool3 = images.find((img: { name: string }) => img.name === "the_stool3");
+const gummikork1 = images.find((img: { name: string }) => img.name === "gummikork1");
+const gummikork2 = images.find((img: { name: string }) => img.name === "gummikork2");
+const gummikork3 = images.find((img: { name: string }) => img.name === "gummikork3");
+---
+
+<section class="gallery">
+  <div class="gallery-intro">
+    <h2>
+      <strong>MATERIALER</strong> I NYE FORMER
+    </h2>
+    <p>Oplev potentialet i eksisterende materialer gennem design, kreative samarbejder og cirkulære løsninger.</p>
+  </div>
+
+  <hr />
+
+  <article class="gallery-project">
+    <div class="project-grid">
+      <div class="project-images">
+        <img src={betterWeather3?.image_url} alt={betterWeather3?.alt_text ?? ""} />
+        <img src={betterWeather2?.image_url} alt={betterWeather2?.alt_text ?? ""} />
+      </div>
+
+      <div class="project-text">
+        <h3>
+          <strong>FRA</strong> RESTMATERIALER TIL MØBELDESIGN
+        </h3>
+        <p>Better Weather har skabt en møbelkollektion inspireret af Shaker-kulturen med industrielle MDF-restmaterialer fra WeUpcycl. Kollektionen kombinerer grafisk design og legende farver med en kontinuerlig strøm af restmaterialer.</p>
+      </div>
+    </div>
+
+    <p class="project-caption">
+      <strong>BETTER WEATHER (2023)</strong> – I samarbejde med Better Weather Design Studio – Cirkulært møbeldesign
+    </p>
+  </article>
+
+  <hr />
+  <article class="gallery-project">
+    <div class="unfold-grid">
+      <div class="unfold-left">
+        <div class="project-text">
+          <h3>
+            <strong>RESTMATERIALER</strong> I NYE OMGIVELSER
+          </h3>
+          <p>Overskydende materialer fra byggeindustrien får nyt liv som plantekasser. Med et enkelt formsprog, forskellige farver og synlige materialestrukturer viser projektet, hvordan restmaterialer kan danne grundlag for funktionelt design til både indendørs og udendørs miljøer.</p>
+        </div>
+
+        <div class="project-images">
+          <img src={unfoldCollection1?.image_url} alt={unfoldCollection1?.alt_text ?? ""} />
+          <img src={unfoldCollection2?.image_url} alt={unfoldCollection2?.alt_text ?? ""} />
+        </div>
+      </div>
+
+      <img class="unfold-large-image" src={unfoldCollection3?.image_url} alt={unfoldCollection3?.alt_text ?? ""} />
+    </div>
+
+    <p class="project-caption">
+      <strong>UNFOLD COLLECTION (2024)</strong> – I samarbejde med Superwood og Squarely Copenhagen – Plantekasser af restmaterialer
+    </p>
+  </article>
+
+  <hr />
+
+  <article class="gallery-project">
+    <div class="kostbart-grid">
+      <img class="kostbart-large-image" src={kostbart3?.image_url} alt={kostbart3?.alt_text ?? ""} />
+
+      <div class="kostbart-right">
+        <img src={kostbart2?.image_url} alt={kostbart2?.alt_text ?? ""} />
+
+        <div class="project-text">
+          <h3>
+            <strong>OVERSKYDENDE</strong> MATERIALER I NYE RAMMER
+          </h3>
+          <p>Med støtte fra Tuborgfondet har Maker skabt projektet KOSTBART, hvor overskydende materialer fra større virksomheder får nyt liv i en udstilling. Med materialer fra WeUpcycl viser projektet, hvordan restmaterialer kan integreres i cirkulært design og indretning.</p>
+        </div>
+      </div>
+    </div>
+
+    <p class="project-caption">
+      <strong>KOSTBART (2024)</strong> – I samarbejde med Maker – Cirkulær møbeludstilling
+    </p>
+  </article>
+
+  <hr />
+
+  <article class="gallery-project">
+    <div class="wecycle-grid">
+      <div class="wecycle-left">
+        <div class="project-text">
+          <h3>
+            <strong>FRA</strong> SIKKERHEDSSELER TIL SIDDEPLADSER
+          </h3>
+          <p>Wecycle Furniture har skabt en udendørsbænk med flettede sikkerhedsseler fra skrottede biler og overskydende træ fra Bygma. Med cirkularitet tænkt ind fra starten af designprocessen får kasserede materialer nyt liv som funktionelt møbeldesign.</p>
+        </div>
+
+        <div class="project-images wecycle-images">
+          <img src={autoGenbrug2?.image_url} alt={autoGenbrug2?.alt_text ?? ""} />
+          <img src={autoGenbrug3?.image_url} alt={autoGenbrug3?.alt_text ?? ""} />
+          <img src={autoGenbrug4?.image_url} alt={autoGenbrug4?.alt_text ?? ""} />
+        </div>
+      </div>
+
+      <img class="wecycle-large-image" src={autoGenbrug?.image_url} alt={autoGenbrug?.alt_text ?? ""} />
+    </div>
+
+    <p class="project-caption">
+      <strong>WECYCLE FURNITURE (2023)</strong> – I samarbejde med Salling Autogenbrug – Møbeldesign af restmaterialer
+    </p>
+  </article>
+
+  <hr />
+  <article class="gallery-project">
+    <div class="better-weather-grid">
+      <img class="better-weather-large-image" src={betterWeather?.image_url} alt={betterWeather?.alt_text ?? ""} />
+
+      <div class="better-weather-right">
+        <div class="project-text">
+          <h3>
+            <strong>FÆLLES</strong> VISION FOR CIRKULÆRT DESIGN
+          </h3>
+          <p>Better Weather Design Studio arbejder med lokale restmaterialer, der forvandles til møbler og designobjekter. Gennem samarbejdet med WeUpcycl får designstudiet adgang til kontinuerlige materialestrømme, der kan integreres i deres produktion.</p>
+        </div>
+
+        <div class="project-images">
+          <img src={betterWeather2_2?.image_url} alt={betterWeather2_2?.alt_text ?? ""} />
+          <img src={betterWeather3_2?.image_url} alt={betterWeather3_2?.alt_text ?? ""} />
+        </div>
+      </div>
+    </div>
+
+    <p class="project-caption">
+      <strong>BETTER WEATHER (2023)</strong> – I samarbejde med Better Weather Design Studio – Cirkulær
+    </p>
+  </article>
+
+  <hr />
+
+  <article class="gallery-project">
+    <div class="stool-grid">
+      <div class="stool-left">
+        <div class="project-text">
+          <h3>
+            <strong>ÉN</strong> SKAMMEL 13 FORTOLKNINGER
+          </h3>
+          <p>THE STOOL – NO TIME TO WASTE samler virksomheder inden for design, møbelproduktion og miljøvidenskab om 13 fortolkninger af den samme skammel. Gennem eksperimenter med restmaterialer og fælles vidensdeling udforsker projektet nye muligheder inden for cirkulært møbeldesign.</p>
+        </div>
+
+        <div class="project-images">
+          <img src={theStool2?.image_url} alt={theStool2?.alt_text ?? ""} />
+          <img src={theStool3?.image_url} alt={theStool3?.alt_text ?? ""} />
+        </div>
+      </div>
+
+      <img class="stool-large-image" src={theStool?.image_url} alt={theStool?.alt_text ?? ""} />
+    </div>
+
+    <p class="project-caption">
+      <strong>THE STOOL (2023)</strong> – 13 designs skabt af restmaterialer – Udstillet på Dansk Arkitektur Center
+    </p>
+  </article>
+
+  <hr />
+  <article class="gallery-project">
+    <div class="gummikork-grid">
+      <img class="gummikork-large-image" src={gummikork1?.image_url} alt={gummikork1?.alt_text ?? ""} />
+
+      <div class="gummikork-right">
+        <div class="project-images">
+          <img src={gummikork2?.image_url} alt={gummikork2?.alt_text ?? ""} />
+          <img src={gummikork3?.image_url} alt={gummikork3?.alt_text ?? ""} />
+        </div>
+
+        <div class="project-text">
+          <h3>
+            <strong>GUMMIKORK</strong> I HVERDAGEN
+          </h3>
+          <p>Overskydende gummikork kan anvendes til alt fra bordunderlag og musemåtter til beskyttelse af skriveborde. Materialets slidstyrke, naturlige struktur og fleksibilitet gør det velegnet til funktionelle løsninger i både kontor- og boligindretning.</p>
+        </div>
+      </div>
+    </div>
+
+    <p class="project-caption">
+      <strong>GUMMIKORK (2024)</strong> – Industrielle restmaterialer – Funktionel indretning
+    </p>
+  </article>
+</section>
+
+<style>
+  .gallery {
+    padding: 80px 3% 40px;
+  }
+
+  .gallery-intro {
+    max-width: 550px;
+  }
+
+  .gallery-intro h2 {
+    margin: 0 0 16px;
+  }
+
+  .gallery-intro p {
+    margin: 0;
+  }
+
+  hr {
+    border: none;
+    border-top: 1px solid var(--color-primary);
+    margin: 80px 0;
+  }
+
+  .project-grid {
+    display: grid;
+    grid-template-columns: 3fr 2fr;
+    gap: 24px;
+    align-items: end;
+  }
+
+  .project-images {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  .project-images img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  .project-text h3 {
+    font-weight: var(--font-weight-regular);
+    margin: 0 0 12px;
+  }
+
+  .project-text p {
+    margin: 0;
+    max-width: 60ch;
+  }
+
+  .project-caption {
+    font-size: 12px;
+    margin: 6px 0 0;
+  }
+
+  .unfold-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.1fr;
+    gap: 16px;
+    align-items: end;
+  }
+
+  .unfold-left {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .unfold-large-image {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+  .kostbart-grid {
+    display: grid;
+    grid-template-columns: 1.27fr 1fr;
+    gap: 16px;
+    align-items: stretch;
+  }
+
+  .kostbart-right {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 24px;
+  }
+
+  .kostbart-grid img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  .kostbart-large-image {
+    align-self: end;
+  }
+  .wecycle-grid {
+    display: grid;
+    grid-template-columns: 1.65fr 1fr;
+    gap: 16px;
+    align-items: end;
+  }
+
+  .wecycle-left {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .wecycle-images {
+    grid-template-columns: 1fr 1fr 1fr;
+  }
+
+  .wecycle-large-image {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  .better-weather-grid {
+    display: grid;
+    grid-template-columns: 1.37fr 1fr;
+    gap: 16px;
+    align-items: end;
+  }
+
+  .better-weather-right {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .better-weather-large-image {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  .stool-grid {
+    display: grid;
+    grid-template-columns: 1.52fr 1fr;
+    gap: 16px;
+    align-items: end;
+  }
+
+  .stool-left {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .stool-large-image {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  .gummikork-grid {
+    display: grid;
+    grid-template-columns: 1.27fr 1fr;
+    gap: 16px;
+    align-items: stretch;
+  }
+
+  .gummikork-right {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 24px;
+  }
+
+  .gummikork-large-image {
+    width: 100%;
+    height: auto;
+    display: block;
+    align-self: end;
+  }
+  @media (max-width: 768px) {
+    .gallery-project {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .project-grid,
+    .unfold-grid,
+    .kostbart-grid,
+    .wecycle-grid,
+    .better-weather-grid,
+    .stool-grid,
+    .gummikork-grid,
+    .unfold-left,
+    .kostbart-right,
+    .wecycle-left,
+    .better-weather-right,
+    .stool-left,
+    .gummikork-right {
+      display: contents;
+    }
+    .project-images {
+      order: 2;
+      gap: 12px;
+    }
+
+    .unfold-large-image,
+    .kostbart-large-image,
+    .wecycle-large-image,
+    .better-weather-large-image,
+    .stool-large-image,
+    .gummikork-large-image {
+      order: 1;
+      margin-bottom: 12px;
+    }
+    .kostbart-right img {
+      order: 2;
+    }
+
+    .project-caption {
+      order: 3;
+      margin: 8px 0 24px;
+    }
+
+    .project-text {
+      order: 4;
+    }
+
+    .project-text h3 {
+      font-size: var(--font-size-h2);
+      margin-bottom: 8px;
+    }
+
+    .project-text p {
+      max-width: 100%;
+    }
+
+    hr {
+      margin: 24px 0;
+    }
+  }
+</style>
