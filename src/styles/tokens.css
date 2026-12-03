@@ -3,7 +3,7 @@
   --font-primary: "Poppins", sans-serif;
 
   /* Font sizes */
-  --font-size-h1: 48px;
+  --font-size-h1: clamp(40px, 5vw, 48px);
   --font-size-h2: 30px;
   --font-size-h3: 16px;
   --font-size-p: 16px;
