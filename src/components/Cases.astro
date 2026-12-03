@@ -29,8 +29,8 @@ const gummikork2 = images.find((img: { name: string }) => img.name === "gummikor
 const gummikork3 = images.find((img: { name: string }) => img.name === "gummikork3");
 ---
 
-<section class="gallery">
-  <div class="gallery-intro">
+<section class="gallery-cases">
+  <div class="gallery-intro-cases">
     <h2>
       <strong>MATERIALER</strong> I NYE FORMER
     </h2>
@@ -39,7 +39,7 @@ const gummikork3 = images.find((img: { name: string }) => img.name === "gummikor
 
   <hr />
 
-  <article class="gallery-project">
+  <article class="gallery-project-cases">
     <div class="project-grid">
       <div class="project-images">
         <img src={betterWeather3?.image_url} alt={betterWeather3?.alt_text ?? ""} />
@@ -60,7 +60,7 @@ const gummikork3 = images.find((img: { name: string }) => img.name === "gummikor
   </article>
 
   <hr />
-  <article class="gallery-project">
+  <article class="gallery-project-cases">
     <div class="unfold-grid">
       <div class="unfold-left">
         <div class="project-text">
@@ -86,7 +86,7 @@ const gummikork3 = images.find((img: { name: string }) => img.name === "gummikor
 
   <hr />
 
-  <article class="gallery-project">
+  <article class="gallery-project-cases">
     <div class="kostbart-grid">
       <img class="kostbart-large-image" src={kostbart3?.image_url} alt={kostbart3?.alt_text ?? ""} />
 
@@ -109,7 +109,7 @@ const gummikork3 = images.find((img: { name: string }) => img.name === "gummikor
 
   <hr />
 
-  <article class="gallery-project">
+  <article class="gallery-project-cases">
     <div class="wecycle-grid">
       <div class="wecycle-left">
         <div class="project-text">
@@ -135,7 +135,7 @@ const gummikork3 = images.find((img: { name: string }) => img.name === "gummikor
   </article>
 
   <hr />
-  <article class="gallery-project">
+  <article class="gallery-project-cases">
     <div class="better-weather-grid">
       <img class="better-weather-large-image" src={betterWeather?.image_url} alt={betterWeather?.alt_text ?? ""} />
 
@@ -161,7 +161,7 @@ const gummikork3 = images.find((img: { name: string }) => img.name === "gummikor
 
   <hr />
 
-  <article class="gallery-project">
+  <article class="gallery-project-cases">
     <div class="stool-grid">
       <div class="stool-left">
         <div class="project-text">
@@ -186,7 +186,7 @@ const gummikork3 = images.find((img: { name: string }) => img.name === "gummikor
   </article>
 
   <hr />
-  <article class="gallery-project">
+  <article class="gallery-project-cases">
     <div class="gummikork-grid">
       <img class="gummikork-large-image" src={gummikork1?.image_url} alt={gummikork1?.alt_text ?? ""} />
 
@@ -212,19 +212,19 @@ const gummikork3 = images.find((img: { name: string }) => img.name === "gummikor
 </section>
 
 <style>
-  .gallery {
+  .gallery-cases {
     padding: 80px 3% 40px;
   }
 
-  .gallery-intro {
+  .gallery-intro-cases {
     max-width: 550px;
   }
 
-  .gallery-intro h2 {
+  .gallery-intro-cases h2 {
     margin: 0 0 16px;
   }
 
-  .gallery-intro p {
+  .gallery-intro-cases p {
     margin: 0;
   }
 
@@ -391,7 +391,7 @@ const gummikork3 = images.find((img: { name: string }) => img.name === "gummikor
     align-self: end;
   }
   @media (max-width: 768px) {
-    .gallery-project {
+    .gallery-project-cases {
       display: flex;
       flex-direction: column;
     }
