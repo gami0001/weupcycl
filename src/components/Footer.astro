@@ -1,0 +1,156 @@
+---
+import { fetchData } from "../lib/supabase.js";
+
+const logoImages = await fetchData("website_images?name=eq.logo_moerk&select=*");
+const linkImages = await fetchData("website_images?name=eq.external_link&select=*");
+const logo = logoImages[0];
+const externalLink = linkImages[0];
+const path = Astro.url.pathname;
+const isSupplier = path.startsWith("/supplier");
+---
+
+<footer class="footer">
+  <div>
+    <div class="footer-top">
+        <div class="footer-logo">
+            <a href={isSupplier ? "/supplier/" : "/"}><img class="logo" src={logo?.image_url} alt={logo?.alt_text || "WeUpcycl"} /></a>
+            <p>Vi forbinder virksomheder og giver materialer nye muligheder.</p>
+        </div>
+        <div  class="footer-links">
+            <h2>Udforsk</h2>
+            <a href="/materialer">Find materialer</a>
+            <a href="/supplier/kontakt">Afsæt restmaterialer</a>
+            <a href={isSupplier ? "/supplier/om-os" : "/om-os"}>Om WeUpcycl</a>
+            <a href={isSupplier ? "/supplier/cases" : "/cases"}>Cases</a>
+            <a href={isSupplier ? "/supplier/kontakt" : "/kontakt"}>Kontakt</a>
+        </div>
+        <div class="footer-links">
+            <h2>Kontakt</h2>
+            <a class="email" href="mailto:info@weupcycl.com">info@weupcycl.com</a>
+            <a class="external-link" href="https://www.instagram.com/weupcycl/" target="_blank" rel="noopener noreferrer"> Instagram <img src={externalLink?.image_url} alt="" /></a>
+            <a class="external-link" href="https://www.linkedin.com/company/weupcycl/" target="_blank" rel="noopener noreferrer"> LinkedIn <img src={externalLink?.image_url} alt="" /></a>
+        </div>
+    </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 WeUpcycl</p>
+        <div class="footer-legal">
+            <p>Privatlivspolitik</p>
+            <p>Cookieindstillinger</p>
+      </div>
+    </div>
+  </div>
+</footer>  
+
+<style>
+  .footer {
+    background-color: rgb(from var(--color-primary) r g b / 5%);
+    color: var(--color-primary);
+    padding: var(--space-l) var(--space-m);
+  }
+
+  .footer-top {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-l);
+    padding-bottom: var(--space-s);
+  }
+
+  .footer-logo p {
+    font-style: italic;
+    margin: var(--space-xs) 0 0;
+  }
+
+
+  .footer-links {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-2xs);
+  }
+
+  .footer-links h2 {
+    font-size: var(--font-size-h2);
+    font-weight: var(--font-weight-semibold);
+    text-transform: uppercase;
+    margin: 0 0 var(--space-3xs);
+  }
+
+  .footer a {
+    color: var(--color-primary);
+    text-decoration: none;
+  }
+
+  .footer-links a {
+    font-weight: var(--font-weight-regular);
+  }
+
+  .footer-links .email {
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-secondary);
+  }
+
+  .external-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3xs);
+}
+
+  .footer-links a:hover,
+  .footer-legal a:hover {
+    text-decoration: underline;
+  }
+
+
+  .footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-xs);
+    border-top: 1px solid var(--color-primary);
+    padding-top: var(--space-s);
+  }
+
+  .footer-bottom p {
+    margin: 0;
+    font-weight: var(--font-weight-semibold);
+  }
+
+  .footer-legal {
+    display: flex;
+    gap: var(--space-l);
+  }
+
+  .logo {
+  width: 150px;
+  height: auto;
+  display: block;
+}
+
+.external-link img {
+  width: 16px;
+  height: auto;
+}
+
+  @media (max-width: 768px) {
+    .footer {
+      padding: var(--space-s) 3% var(--space-l);
+    }
+
+    .footer-top {
+      grid-template-columns: 1fr;
+      gap: var(--space-m);
+    }
+
+    .footer-bottom {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--space-2xs);
+      padding-top: var(--space-2xs);
+    }
+
+    .footer-legal {
+      flex-direction: column;
+      gap: var(--space-2xs);
+    }
+  }
+  </style>

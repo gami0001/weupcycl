@@ -15,16 +15,20 @@ const isSupplier = path.startsWith("/supplier");
 const links = isSupplier
   ? [
       { href: "/supplier/", label: "Forside" },
+      { href: "/supplier/nyheder", label: "Nyheder" },
       { href: "/supplier/kontakt", label: "Tilbyd materialer" },
+      { href: "/supplier/cases", label: "Cases" },
       { href: "/supplier/om-os", label: "Om os" },
-      { href: "/supplier/galleri", label: "Galleri" },
+      { href: "/supplier/supplypartner", label: "Supply partnere" },
       { href: "/supplier/kontakt", label: "Kontakt" },
     ]
   : [
       { href: "/", label: "Forside" },
+      { href: "/nyheder", label: "Nyheder" },
       { href: "/materialer", label: "Materialer" },
+      { href: "/cases", label: "Cases" },
       { href: "/om-os", label: "Om os" },
-      { href: "/galleri", label: "Galleri" },
+      { href: "/supplypartner", label: "Supply partnere" },
       { href: "/kontakt", label: "Kontakt" },
     ];
 ---
@@ -167,6 +171,7 @@ const links = isSupplier
     color: var(--color-tertiary);
     text-decoration: none;
     font-size: var(--font-size-h2);
+    text-transform: uppercase;
   }
   .header.scroll-header {
     position: fixed;
