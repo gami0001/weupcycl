@@ -1,0 +1,56 @@
+---
+interface Props {
+  title: string;
+  slug: string;
+  material_type: string;
+  price: number;
+  image_url: string;
+  alt_text: string;
+}
+
+const { title, slug, material_type, price, image_url, alt_text } = Astro.props;
+---
+
+<a class="material-card" href={`/detailview/${slug}`} data-type={material_type} data-price={price}>
+  <img src={image_url} alt={alt_text} loading="lazy" />
+
+  <div class="material-info">
+    <span class="material-type">{material_type}</span>
+    <h3>{title}</h3>
+    <p>{price.toLocaleString("da-DK")} kr. pr. stk.</p>
+  </div>
+</a>
+
+<style>
+  .material-card {
+    display: block;
+    text-decoration: none;
+    color: var(--color-primary);
+    font-weight: var(--font-weight-regular);
+  }
+
+  .material-card img {
+    width: 100%;
+    aspect-ratio: 7 / 8;
+    object-fit: cover;
+    display: block;
+  }
+
+  .material-info {
+    margin-top: 8px;
+  }
+
+  .material-type {
+    font-size: 14px;
+    text-transform: uppercase;
+    color: var(--color-secondary);
+  }
+
+  h3 {
+    margin: 0;
+  }
+
+  p {
+    margin: 0;
+  }
+</style>

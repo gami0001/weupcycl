@@ -1,0 +1,270 @@
+---
+import Layout from "../layouts/Layout.astro";
+import MaterialCard from "../components/MaterialCard.astro";
+import { fetchData } from "../lib/supabase.js";
+
+const materials = await fetchData("materials?select=*&order=id.asc");
+---
+
+<Layout>
+  <section class="materials-section">
+    <h2>
+      <strong>CIRKULÆRE</strong> MATERIALER
+    </h2>
+
+    <p class="intro">Alle materialer som du køber via WEUPCYCL kommer i større, kontinuerlige og konsistente mængder. Det betyder at du kan regne med cirkulære materialer i din produktion.</p>
+
+    <div class="filters">
+      <button class="filter-button active" data-filter="Alle" aria-pressed="true">
+        Alle
+      </button>
+      <button class="filter-button" data-filter="Træ" aria-pressed="false">
+        Træ
+      </button>
+      <button class="filter-button" data-filter="Metal" aria-pressed="false">
+        Metal
+      </button>
+      <button class="filter-button" data-filter="Tekstil" aria-pressed="false">
+        Tekstil
+      </button>
+      <button class="filter-button" data-filter="Plast" aria-pressed="false">
+        Plast
+      </button>
+      <button class="filter-button" data-filter="Øvrige" aria-pressed="false">
+        Øvrige
+      </button>
+    </div>
+
+    <div class="materials-toolbar">
+      <p id="material-count" aria-live="polite">
+        Viser {materials.length} materialer
+      </p>
+
+      <select id="sort-materials" aria-label="Sortér materialer">
+        <option value="default">Sortér efter</option>
+        <option value="price-low">Laveste pris</option>
+        <option value="price-high">Højeste pris</option>
+      </select>
+    </div>
+
+    <div class="materials-grid">
+      {materials.map((material: any) => (
+        <MaterialCard {...material} />
+      ))}
+    </div>
+
+    <div class="load-more">
+      <button id="load-more-button" hidden>
+        SE MERE
+      </button>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .materials-section {
+    padding: 80px 3%;
+  }
+
+  h2 {
+    margin: 0 0 24px;
+  }
+
+  .intro {
+    max-width: 600px;
+    margin: 0 0 24px;
+  }
+
+  .filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 28px;
+  }
+
+  .filter-button {
+    padding: 12px 20px;
+    border: 2px solid var(--color-secondary);
+    background-color: transparent;
+    color: var(--color-primary);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: var(--font-weight-semibold);
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: 0.2s ease;
+  }
+
+  .filter-button.active,
+  .filter-button:hover {
+    background-color: var(--color-tertiary);
+    border-color: var(--color-tertiary);
+  }
+
+  .materials-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 2px solid var(--color-secondary);
+    padding-top: 16px;
+    margin-bottom: 48px;
+  }
+
+  .materials-toolbar p {
+    margin: 0;
+  }
+
+  #sort-materials {
+    border: none;
+    background-color: transparent;
+    font-family: inherit;
+    font-size: var(--font-size-p);
+    color: var(--color-primary);
+    cursor: pointer;
+  }
+
+  .materials-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    column-gap: 48px;
+    row-gap: 48px;
+  }
+
+  .materials-grid :global(.material-card[hidden]) {
+    display: none;
+  }
+
+  .load-more {
+    display: flex;
+    justify-content: center;
+    margin-top: 32px;
+  }
+
+  #load-more-button {
+    padding: 12px 24px;
+    border: 2px solid var(--color-tertiary);
+    background-color: var(--color-tertiary);
+    color: var(--color-primary);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: var(--font-weight-semibold);
+    cursor: pointer;
+  }
+
+  #load-more-button[hidden] {
+    display: none;
+  }
+
+  @media (max-width: 768px) {
+    .materials-section {
+      padding: 40px 3%;
+    }
+
+    .materials-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .filters {
+      gap: 8px;
+    }
+
+    .filter-button {
+      padding: 8px 12px;
+      font-size: 12px;
+    }
+
+    .materials-toolbar {
+      margin-bottom: 24px;
+    }
+  }
+</style>
+
+<script>
+  const cards = document.querySelectorAll<HTMLElement>(".material-card");
+  const buttons = document.querySelectorAll<HTMLButtonElement>(".filters button");
+  const materialCount = document.querySelector("#material-count");
+  const sortSelect = document.querySelector<HTMLSelectElement>("#sort-materials");
+  const grid = document.querySelector(".materials-grid");
+  const loadMoreButton = document.querySelector<HTMLButtonElement>("#load-more-button");
+
+  let activeFilter = "Alle";
+  let visibleCount = 8;
+
+  // Filtrering
+  buttons.forEach((btn) => {
+    btn.addEventListener("click", filterKlik);
+  });
+
+  function filterKlik(evt: Event) {
+    const button = evt.currentTarget as HTMLButtonElement;
+
+    buttons.forEach((btn) => {
+      btn.classList.remove("active");
+      btn.setAttribute("aria-pressed", "false");
+    });
+
+    button.classList.add("active");
+    button.setAttribute("aria-pressed", "true");
+
+    activeFilter = button.dataset.filter || "Alle";
+    visibleCount = 8;
+
+    showFiltered(activeFilter);
+  }
+
+  function showFiltered(filter: string) {
+    const currentCards = document.querySelectorAll<HTMLElement>(".material-card");
+    let count = 0;
+
+    currentCards.forEach((card) => {
+      if (filter === "Alle" || card.dataset.type?.trim().toLowerCase() === filter.toLowerCase()) {
+        count++;
+        card.hidden = count > visibleCount;
+      } else {
+        card.hidden = true;
+      }
+    });
+
+    const displayedCount = Math.min(count, visibleCount);
+
+    if (materialCount) {
+      materialCount.textContent = `Viser ${displayedCount} ${displayedCount === 1 ? "materiale" : "materialer"}`;
+    }
+
+    if (loadMoreButton) {
+      loadMoreButton.hidden = count <= visibleCount;
+    }
+  }
+
+  // Sortering
+  sortSelect?.addEventListener("change", sortMaterials);
+
+  function sortMaterials() {
+    const sortedCards = Array.from(cards);
+
+    if (sortSelect?.value === "price-low") {
+      sortedCards.sort((a, b) => Number(a.dataset.price) - Number(b.dataset.price));
+    }
+
+    if (sortSelect?.value === "price-high") {
+      sortedCards.sort((a, b) => Number(b.dataset.price) - Number(a.dataset.price));
+    }
+
+    sortedCards.forEach((card) => {
+      grid?.appendChild(card);
+    });
+
+    showFiltered(activeFilter);
+  }
+
+  // Se mere
+  loadMoreButton?.addEventListener("click", showMore);
+
+  function showMore() {
+    visibleCount += 8;
+    showFiltered(activeFilter);
+  }
+
+  showFiltered("Alle");
+</script>

@@ -1,0 +1,229 @@
+---
+import Layout from "../../../layouts/Layout.astro";
+import Button from "../../../components/Button.astro";
+import { fetchData } from "../../../lib/supabase.js";
+
+interface Props {
+  material: {
+    id: number;
+    title: string;
+    slug: string;
+    material_type: string;
+    price: number;
+    image_url: string;
+    alt_text: string;
+    specifications: Record<string, string> | null;
+  };
+}
+
+export async function getStaticPaths() {
+  const materials = await fetchData("materials?select=*");
+
+  return materials.map((material: any) => ({
+    params: { slug: material.slug },
+    props: { material },
+  }));
+}
+
+const { material } = Astro.props;
+
+const images = await fetchData(`material_images?material_id=eq.${material.id}&select=*&order=sort_order.asc`);
+
+const productImages = [
+  {
+    image_url: material.image_url,
+    alt_text: material.alt_text,
+  },
+  ...images,
+];
+
+const specifications = Object.entries(material.specifications || {});
+
+const titleWords = material.title.split(" ");
+const headingBold = titleWords[0];
+const headingRegular = titleWords.slice(1).join(" ");
+---
+
+<Layout>
+  <section class="detailview">
+    <div class="product-gallery">
+      <img id="main-image" class="main-image" src={material.image_url} alt={material.alt_text} />
+
+      <div class="thumbnails">
+        {productImages.map((image: any) => (
+          <button class="thumbnail" data-image={image.image_url} data-alt={image.alt_text} aria-label={`Vis ${image.alt_text}`}>
+            <img src={image.image_url} alt={image.alt_text} />
+          </button>
+        ))}
+      </div>
+    </div>
+
+    <div class="product-info">
+      <Button variant="quaternary" href="/materialer">
+        ← TILBAGE TIL MATERIALER
+      </Button>
+
+      <h2>
+        <strong>{headingBold}</strong> {headingRegular}
+      </h2>
+
+      <div class="product-price">
+        <p>Pris</p>
+        <p class="price">{Number(material.price).toLocaleString("da-DK")} kr. pr. stk.</p>
+      </div>
+
+      <div class="specifications">
+        <h3>Specifikationer</h3>
+
+        <dl>
+          {specifications.map(([label, value]) => (
+            <div class="specification-row">
+              <dt>{label}</dt>
+              <dd>{String(value)}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+
+      <div class="inquiry">
+        <h3>
+          <strong>INTERESSERET</strong> I MATERIALET?
+        </h3>
+
+        <p>Kontakt os for mere information om pris, mængde og tilgængelighed.</p>
+
+        <Button variant="primary" href={`/kontakt?materiale=${material.slug}`}>
+          SEND FORESPØRGSEL
+        </Button>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .detailview {
+    padding: 60px 3%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: start;
+  }
+
+  .main-image {
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+    display: block;
+  }
+
+  .thumbnails {
+    display: flex;
+    gap: 16px;
+    margin-top: 16px;
+  }
+
+  .thumbnail {
+    width: 26%;
+    padding: 0;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+  }
+
+  .thumbnail img {
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+    display: block;
+  }
+
+  .thumbnail:hover {
+    opacity: 0.8;
+  }
+
+  .product-info h2 {
+    text-transform: uppercase;
+    margin: 24px 0;
+  }
+
+  .product-price {
+    margin-bottom: 24px;
+  }
+
+  .product-price p {
+    margin: 0;
+  }
+
+  .price {
+    font-size: 24px;
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-secondary);
+  }
+
+  .specifications {
+    margin-bottom: 32px;
+  }
+
+  .specifications h3 {
+    margin: 0 0 12px;
+  }
+
+  dl {
+    margin: 0;
+  }
+
+  .specification-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 8px;
+  }
+
+  dd {
+    margin: 0;
+  }
+
+  .inquiry h3 {
+    font-weight: var(--font-weight-regular);
+    margin: 0 0 8px;
+  }
+
+  .inquiry p {
+    margin: 0 0 16px;
+  }
+
+  @media (max-width: 768px) {
+    .detailview {
+      grid-template-columns: 1fr;
+      gap: 32px;
+      padding: 40px 3%;
+    }
+
+    .product-info h2 {
+      margin: 20px 0;
+    }
+
+    .thumbnails {
+      gap: 12px;
+    }
+  }
+</style>
+
+<script>
+  const mainImage = document.querySelector<HTMLImageElement>("#main-image");
+
+  const thumbnails = document.querySelectorAll<HTMLButtonElement>(".thumbnail");
+
+  thumbnails.forEach((thumbnail) => {
+    thumbnail.addEventListener("click", changeImage);
+  });
+
+  function changeImage(evt: Event) {
+    const thumbnail = evt.currentTarget as HTMLButtonElement;
+
+    if (mainImage) {
+      mainImage.src = thumbnail.dataset.image || "";
+      mainImage.alt = thumbnail.dataset.alt || "";
+    }
+  }
+</script>
