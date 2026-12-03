@@ -63,9 +63,9 @@ const headingRegular = titleWords.slice(1).join(" ");
         ← TILBAGE TIL MATERIALER
       </Button>
 
-      <h2>
+      <h1>
         <strong>{headingBold}</strong> {headingRegular}
-      </h2>
+      </h1>
 
       <div class="product-price">
         <p>Pris</p>
@@ -141,7 +141,8 @@ const headingRegular = titleWords.slice(1).join(" ");
     opacity: 0.8;
   }
 
-  .product-info h2 {
+  .product-info h1 {
+    font-size: var(--font-size-h2);
     text-transform: uppercase;
     margin: 24px 0;
   }
@@ -199,7 +200,7 @@ const headingRegular = titleWords.slice(1).join(" ");
       padding: 40px 3%;
     }
 
-    .product-info h2 {
+    .product-info h1 {
       margin: 20px 0;
     }
 

@@ -43,15 +43,16 @@ const links = isSupplier
   </a>
 
   <nav>
-    <Button variant="secondary" href={isSupplier ? "/" : "/supplier/"}>
-      {isSupplier ? "Køb materialer" : "Sælg dine materialer"}
-    </Button>
-
+    <div id="change-button">
+      <Button variant="secondary" href={isSupplier ? "/" : "/supplier/"}>
+        {isSupplier ? "Køb materialer" : "Sælg dine materialer"}
+      </Button>
+    </div>
     <div class="desktop-button">
-  <Button variant="primary" href={isSupplier ? "/supplier/kontakt" : "/materialer"}>
-    {isSupplier ? "Tilbyd materialer" : "Materialer"}
-  </Button>
-</div>
+      <Button variant="primary" href={isSupplier ? "/supplier/kontakt" : "/materialer"}>
+        {isSupplier ? "Tilbyd materialer" : "Materialer"}
+      </Button>
+    </div>
 
     <button class="menu-button" aria-label="Åbn menu" aria-expanded="false" aria-controls="main-menu">
       <span></span>
@@ -180,16 +181,16 @@ const links = isSupplier
     text-transform: uppercase;
   }
 
-.menu li:last-child {
-  border-top: 1px solid var(--color-tertiary);
-  padding-top: var(--space-m);
-  text-align: center;
-  width: 450px;
-}
+  .menu li:last-child {
+    border-top: 1px solid var(--color-tertiary);
+    padding-top: var(--space-m);
+    text-align: center;
+    width: 450px;
+  }
 
-.menu li:last-child a {
-  font-weight: var(--font-weight-regular);
-}
+  .menu li:last-child a {
+    font-weight: var(--font-weight-regular);
+  }
 
   .header.scroll-header {
     position: fixed;
@@ -226,11 +227,26 @@ const links = isSupplier
   }
 
   @media (max-width: 768px) {
-  .desktop-button {
-    display: none;
-  }
-}
+    #change-button :global(.button) {
+      padding: 5px 10px;
+      font-size: 12px;
+      width: 110px;
+      box-sizing: border-box;
+      text-align: left;
+    }
+    .desktop-button {
+      display: none;
+    }
 
+    .menu-button {
+      width: 40px;
+      height: 30px;
+    }
+
+    .menu li:last-child {
+      width: 280px;
+    }
+  }
 </style>
 <script>
   // Burgermenu
