@@ -216,8 +216,8 @@ const gummikork3 = images.find((img: { name: string }) => img.name === "gummikor
     padding: 80px 3% 40px;
   }
 
-  .gallery-intro-cases {
-    max-width: 550px;
+  .gallery-intro-cases p {
+    max-width: 56ch;
   }
 
   .gallery-intro-cases h2 {
@@ -288,16 +288,9 @@ const gummikork3 = images.find((img: { name: string }) => img.name === "gummikor
   }
   .kostbart-grid {
     display: grid;
-    grid-template-columns: 1.27fr 1fr;
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
     gap: 16px;
-    align-items: stretch;
-  }
-
-  .kostbart-right {
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    gap: 24px;
+    align-items: start;
   }
 
   .kostbart-grid img {
@@ -307,7 +300,7 @@ const gummikork3 = images.find((img: { name: string }) => img.name === "gummikor
   }
 
   .kostbart-large-image {
-    align-self: end;
+    align-self: start;
   }
   .wecycle-grid {
     display: grid;
@@ -372,23 +365,21 @@ const gummikork3 = images.find((img: { name: string }) => img.name === "gummikor
 
   .gummikork-grid {
     display: grid;
-    grid-template-columns: 1.27fr 1fr;
+    grid-template-columns: minmax(0, 1.27fr) minmax(0, 1fr);
     gap: 16px;
-    align-items: stretch;
+    align-items: start;
   }
-
+  .kostbart-right,
   .gummikork-right {
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
     gap: 24px;
   }
-
   .gummikork-large-image {
     width: 100%;
     height: auto;
     display: block;
-    align-self: end;
+    align-self: start;
   }
   @media (max-width: 768px) {
     .gallery-project-cases {
