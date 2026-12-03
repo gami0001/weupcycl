@@ -21,6 +21,8 @@ const links = isSupplier
       { href: "/supplier/om-os", label: "Om os" },
       { href: "/supplier/supplypartner", label: "Supply partnere" },
       { href: "/supplier/kontakt", label: "Kontakt" },
+
+      { href: "/", label: "Skift til køber →" },
     ]
   : [
       { href: "/", label: "Forside" },
@@ -30,6 +32,8 @@ const links = isSupplier
       { href: "/om-os", label: "Om os" },
       { href: "/supplypartner", label: "Supply partnere" },
       { href: "/kontakt", label: "Kontakt" },
+
+      { href: "/supplier/kontakt", label: "Skift til leverandør →" },
     ];
 ---
 
@@ -43,9 +47,11 @@ const links = isSupplier
       {isSupplier ? "Køb materialer" : "Sælg dine materialer"}
     </Button>
 
-    <Button variant="primary" href={isSupplier ? "/supplier/kontakt" : "/materialer"}>
-      {isSupplier ? "Tilbyd materialer" : "Materialer"}
-    </Button>
+    <div class="desktop-button">
+  <Button variant="primary" href={isSupplier ? "/supplier/kontakt" : "/materialer"}>
+    {isSupplier ? "Tilbyd materialer" : "Materialer"}
+  </Button>
+</div>
 
     <button class="menu-button" aria-label="Åbn menu" aria-expanded="false" aria-controls="main-menu">
       <span></span>
@@ -173,6 +179,18 @@ const links = isSupplier
     font-size: var(--font-size-h2);
     text-transform: uppercase;
   }
+
+.menu li:last-child {
+  border-top: 1px solid var(--color-tertiary);
+  padding-top: var(--space-m);
+  text-align: center;
+  width: 450px;
+}
+
+.menu li:last-child a {
+  font-weight: var(--font-weight-regular);
+}
+
   .header.scroll-header {
     position: fixed;
     top: 0;
@@ -206,6 +224,13 @@ const links = isSupplier
   .header.scroll-header + .header-placeholder {
     display: block;
   }
+
+  @media (max-width: 768px) {
+  .desktop-button {
+    display: none;
+  }
+}
+
 </style>
 <script>
   // Burgermenu
