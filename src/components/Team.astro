@@ -1,0 +1,114 @@
+---
+import { fetchData } from "../lib/supabase.js";
+
+const images = await fetchData("website_images?name=in.(Rikke,Didde,Anne,Maja-Louise)&select=*");
+
+const rikke = images.find((img: { name: string }) => img.name === "Rikke");
+const didde = images.find((img: { name: string }) => img.name === "Didde");
+const anne = images.find((img: { name: string }) => img.name === "Anne");
+const majaLouise = images.find((img: { name: string }) => img.name === "Maja-Louise");
+---
+
+<section class="team">
+    <div class="team-intro">
+        <h2><span class="semibold">Menneskerne</span> bag WEUPCYCL</h2>
+        <p>WEUPCYCL er stiftet i fællesskab af Anne Jensen, Didde Christiansen og Rikke Ullersted</p>
+    </div>
+
+    <div class="team-grid">
+        <div class="team-member">
+            <img src={rikke?.image_url} alt={rikke?.alt_text ?? ""} />
+            <h3>Rikke Ullersted</h3>
+            <p class="team-title">CEO</p>
+            <p>Rikke er uddannet industriel designer, har et bankende iværksætterhjerte, og kommer med et omfattende netværk og erfaring med at skabe cirkulær økonomi, der virker.</p>
+            <a href="mailto:rikke@weupcycl.com">rikke@weupcycl.com</a>
+        </div>
+
+        <div class="team-member">
+            <img src={didde?.image_url} alt={didde?.alt_text ?? ""} />
+            <h3>Didde Christiansen</h3>
+            <p class="team-title">Chief of Sales</p>
+            <p>Didde har en baggrund som designer, har tidligere drevet sin egen designvirksomhed og er et omvandrende materialebibliotek med øje på forretningen.</p>
+            <a href="mailto:didde@weupcycl.com">didde@weupcycl.com</a>
+        </div>
+
+        <div class="team-member">
+            <img src={anne?.image_url} alt={anne?.alt_text ?? ""} />
+            <h3>Anne Jensen</h3>
+            <p class="team-title">CMO</p>
+            <p>Anne har en ledelsesbaggrund i festival- og eventbranchen, og er specialiseret i, hvordan den grønne omstilling skaber værdi for mennesker og brands på tværs af brancher.</p>
+            <a href="mailto:anne@weupcycl.com">anne@weupcycl.com</a>
+        </div>
+
+        <div class="team-member">
+            <img src={majaLouise?.image_url} alt={majaLouise?.alt_text ?? ""} />
+            <h3>Maja Louise Højriis Hansen</h3>
+            <p class="team-title">Web & Grafik</p>
+            <p>Studentermedhjælper og praktikant.</p>
+            <a href="mailto:maja@weupcycl.com">maja@weupcycl.com</a>
+        </div>
+    </div>
+</section>
+
+<style>
+    .semibold {
+        font-weight: var(--font-weight-semibold);
+    }
+
+    .team-intro {
+        margin-bottom: var(--space-l);
+        max-width: 55ch;
+    }
+
+    .team-intro h2 {
+        padding-bottom: var(--space-s);
+    }
+
+    .team-title {
+        text-transform: uppercase;
+    }
+
+    .team-member p:last-of-type {
+        padding-top: var(--space-xs);
+    }
+
+    .team {
+        margin: var(--space-xl);
+        margin-bottom: var(--space-2xl);
+    }
+
+    .team a {
+        color: var(--color-primary);
+        text-decoration: none;
+    }
+
+    .team h3 {
+        font-size: 20px;
+    }
+
+    .team-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: var(--space-2xl);
+    }
+
+    .team-member img {
+        width: 100%;
+        aspect-ratio: 1 / 1;
+        object-fit: cover;
+        display: block;
+        padding-bottom: var(--space-xs);
+    }
+
+    @media (max-width: 768px) {
+        .team {
+            margin: var(--space-s);
+            margin-top: var(--space-l);
+        }
+
+        .team-grid {
+            grid-template-columns: repeat(2, 1fr);
+            gap: var(--space-m);
+        }
+    }
+</style>

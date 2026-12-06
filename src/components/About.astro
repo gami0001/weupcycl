@@ -1,0 +1,105 @@
+---
+
+---
+
+    <div>
+        <div class="about-grid">
+            <div>
+                <h1><span class="semibold">Hvem</span> er vi</h1>
+                <p>WEUPCYCL er en ung virksomhed og matchmakingplatform inden for cirkulær økonomi. 
+                Vi er specialister i at finde aftagere til restmaterialer og affaldsstrømme fra produktionsvirksomheder, 
+                så verdens ressourcer udnyttes bedre.</p>
+                <p>Ved at gøre det til en god forretning at anvende, købe og sælge industrielle affaldsmaterialer arbejder vi 
+                for at reducere udledning og affald samt brugen af nye materialer - via vores platform gøres cirkulære materialer 
+                tilgængelige for virksomheder, som ønsker at bruge dem!</p>
+            </div>
+
+            <div>
+                <h2><span class="semibold">Vi</span> tror på</h2>
+                <p>At langt mere af det, der allerede er produceret, kan komme i brug.
+                I produktionen bliver der hver dag skåret materiale fra. Meget af det er godt materiale, der kommer igen og igen med samme specifikationer. 
+                Alligevel bliver det kørt væk som affald, mens andre virksomheder køber nyt.</p>
+                <p>WEUPCYCL er bindeleddet mellem dem, der har materialet, og dem, der kan bruge det. Vi finder aftagerne og sørger for, at materialet kommer i brug.</p>
+                <p>Gode restmaterialer skal bruges. Det sørger vi for.</p>
+            </div>
+        </div>
+
+        <div class="banner">
+            <p class="banner-text"><span class="semibold">We</span> CAN ONLY BE CIRCULAR TOGETHER!</p>
+            <p>Vi tror på, at samarbejde er nøglen til en mere cirkulær økonomi.</p>
+        </div>
+    </div>
+
+<style>
+    .about-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        margin: var(--space-2xl) var(--space-xl);
+    }
+
+    .about-grid > div:first-child {
+        padding-right: var(--space-2xl);
+    }
+
+    .about-grid > div:last-child {
+        border-left: 1px solid var(--color-primary);
+        padding-left: var(--space-2xl);
+    }
+
+    .about-grid h1,
+    .about-grid h2 {
+        text-transform: uppercase;
+        margin-top: 0;
+        margin-bottom: var(--space-m);
+    }
+
+    .about-grid p {
+        margin-bottom: var(--space-s);
+    }
+
+    .about-grid p:last-child {
+        margin-bottom: 0;
+    }
+
+    h1 {
+        font-size: var(--font-size-h2);
+    }
+
+    .semibold {
+        font-weight: var(--font-weight-semibold);
+    }
+
+    .banner {
+        background-color: var(--color-tertiary);
+        padding: var(--space-m);
+    }
+
+    .banner p {
+        color: var(--color-primary);
+        text-align: center;
+    }
+
+    .banner-text {
+        text-transform: uppercase;
+        font-size: var(--font-size-h2);
+    }
+
+    @media (max-width: 768px) {
+        .about-grid {
+            grid-template-columns: 1fr;
+            gap: var(--space-l);
+            margin: var(--space-l) var(--space-s);
+        }
+
+        .about-grid > div:first-child {
+            padding-right: 0;
+        }
+
+        .about-grid > div:last-child {
+            border-left: none;
+            border-top: 1px solid var(--color-primary);
+            padding-left: 0;
+            padding-top: var(--space-l);
+        }
+    }
+</style>
