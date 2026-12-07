@@ -1,0 +1,147 @@
+---
+import "../styles/main.css";
+import Button from "../components/Button.astro";
+import { fetchData } from "../lib/supabase.js";
+
+const images = await fetchData("website_images?name=eq.404&select=*");
+const errorImage = images[0];
+---
+
+<html lang="da">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>404 - Siden blev ikke fundet | WEUPCYCL</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet" />
+  </head>
+
+  <body>
+    <main class="error-page">
+      <div class="error-container">
+        <img class="error-image" src={errorImage?.image_url} alt="" />
+
+        <div class="error-content">
+          <h1>404</h1>
+
+          <h2>
+            <strong>SELV</strong> RESTMATERIALER ER LETTERE AT FINDE END DEN HER SIDE.
+          </h2>
+
+          <div class="error-bottom">
+            <p>Vi kunne ikke finde det, du leder efter.</p>
+
+            <Button variant="primary" href="/">
+              TIL FORSIDEN
+            </Button>
+          </div>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>
+
+<style>
+  .error-page {
+    min-height: 100svh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: var(--color-quaternary);
+    padding: 24px;
+    box-sizing: border-box;
+  }
+
+  .error-container {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    max-width: 900px;
+  }
+
+  .error-image,
+  .error-content {
+    grid-area: 1 / 1;
+  }
+
+  .error-image {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  .error-content {
+    width: 50%;
+    color: var(--color-primary);
+    z-index: 1;
+  }
+
+  h1 {
+    text-align: center;
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-secondary);
+    margin: 0 0 48px;
+  }
+
+  h2 {
+    margin: 0 0 8px;
+  }
+
+  .error-bottom {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 20px;
+  }
+
+  p {
+    margin: 0;
+  }
+
+  @media (max-width: 1000px) {
+    .error-content {
+      width: 55%;
+    }
+
+    h1 {
+      margin-bottom: 24px;
+    }
+
+    h2 {
+      font-size: 24px;
+    }
+
+    .error-bottom {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 16px;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .error-page {
+      padding: 16px;
+    }
+
+    .error-image {
+      height: 480px;
+      object-fit: fill;
+    }
+
+    .error-content {
+      width: 65%;
+    }
+
+    h1 {
+      font-size: 36px;
+      margin-bottom: 20px;
+    }
+
+    h2 {
+      font-size: 18px;
+    }
+
+    p {
+      font-size: 14px;
+    }
+  }
+</style>
