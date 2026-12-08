@@ -1,0 +1,316 @@
+---
+const path = Astro.url.pathname;
+const isSupplier = path.startsWith("/supplier");
+
+const headingBold = isSupplier ? "Giv" : "Lad";
+
+const heading = isSupplier
+    ? "dine restmaterialer nyt liv"
+    : "os finde dit næste materiale";
+
+const description = isSupplier
+    ? "Har din virksomhed overskydende materialer fra produktionen? Vi hjælper med at finde nye aftagere til jeres restmaterialer og skabe forretningsmuligheder med de ressourcer, I allerede har."
+    : "Leder du efter et bestemt materiale, eller har du spørgsmål til vores udvalg? Vi hjælper dig med at finde cirkulære materialer, der passer til din virksomheds behov og produktion.";
+
+const formHeadingBold = isSupplier ? "Fortæl" : "Send";
+
+const formHeading = isSupplier
+    ? "os om dine materialer"
+    : "en forespørgsel";
+
+const messageLabel = isSupplier
+    ? "Beskriv jeres restmaterialer og mængder*"
+    : "Beskriv materialetype, ønsket mængde eller andre behov*";
+
+const buttonText = isSupplier
+    ? "Send henvendelse"
+    : "Send forespørgsel";
+---
+
+<section class="kontakt-grid">
+    <div class="kontakt-info">
+        <h1><span class="semibold">{headingBold}</span> {heading}</h1>
+        <p>{description}</p>
+
+        <div class="kontakt-details">
+            <div>
+                <h2>E-mail</h2>
+                <a href="mailto:info@weupcycl.com">info@weupcycl.com</a>
+            </div>
+
+            <div>
+                <h2>Telefon</h2>
+                <a href="tel:+4522200517">+45 22 20 05 17</a>
+            </div>
+
+            <div>
+                <h2>Adresse</h2>
+                <p>Kaløgade 7, 8000 Aarhus C</p>
+            </div>
+        </div>
+    </div>
+
+<div class="kontakt-form">
+    <h2><span class="semibold">{formHeadingBold}</span> {formHeading}</h2>
+
+    <form id="contact-form" novalidate>
+
+    <input
+        type="hidden"
+        name="customer_type"
+        value={isSupplier ? "supplier" : "aftager"}
+    />
+
+    <div class="form-field">
+    <label for="name">Navn*</label>
+    <input type="text" id="name" name="name" required />
+    <p class="field-error" data-error="name"></p>
+</div>
+
+    <div class="form-field">
+    <label for="company">Virksomhed*</label>
+    <input type="text" id="company" name="company" required />
+    <p class="field-error" data-error="company"></p>
+</div>
+
+    <div class="form-field">
+    <label for="email">E-mail*</label>
+    <input type="email" id="email" name="email" required />
+    <p class="field-error" data-error="email"></p>
+</div>
+
+    <div class="form-field">
+        <label for="phone">Telefon</label>
+        <input type="tel" id="phone" name="phone" />
+    </div>
+
+    <div class="form-field">
+    <label for="message">{messageLabel}</label>
+    <textarea id="message" name="message" required></textarea>
+    <p class="field-error" data-error="message"></p>
+</div>
+
+    <p class="required-text">* Obligatoriske felter</p>
+
+    <button type="submit">{buttonText}</button>
+
+    <p class="form-feedback" aria-live="polite"></p>
+
+</form>
+    </div>
+</section>
+
+<style>
+
+.semibold {
+    font-weight: var(--font-weight-semibold);
+}
+
+.kontakt-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    margin: var(--space-2xl) var(--space-xl);
+}
+
+.kontakt-info {
+    padding-right: var(--space-3xl);
+}
+
+.kontakt-form {
+    border-left: 1px solid var(--color-primary);
+    padding-left: var(--space-3xl);
+}
+
+.kontakt-info h1,
+.kontakt-form h2 {
+    font-size: var(--font-size-h2);
+    font-weight: var(--font-weight-regular);
+    text-transform: uppercase;
+    margin: 0 0 var(--space-m);
+}
+
+.kontakt-details {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-l);
+    margin-top: var(--space-2xl);
+}
+
+.kontakt-details h2 {
+    text-transform: uppercase;
+    color: var(--color-tertiary);
+    font-weight: var(--font-weight-semibold);
+    margin: 0;
+}
+
+.kontakt-details p {
+    margin: 0;
+}
+
+.kontakt-details a {
+    color: var(--color-primary);
+    font-weight: var(--font-weight-regular);
+    text-decoration: none;
+}
+
+.kontakt-details a:hover {
+    text-decoration: underline;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2xs);
+}
+
+.form-field {
+    display: flex;
+    flex-direction: column;
+}
+
+.form-field label {
+    font-size: var(--font-size-p);
+}
+
+.form-field input,
+.form-field textarea {
+    width: 100%;
+    box-sizing: border-box;
+    border: 1px solid var(--color-primary);
+    background-color: transparent;
+    color: var(--color-primary);
+    font-family: var(--font-primary);
+    font-size: var(--font-size-p);
+    padding: var(--space-2xs);
+}
+
+.form-field input {
+    height: 50px;
+}
+
+.form-field textarea {
+    min-height: 150px;
+}
+
+.required-text {
+    text-align: right;
+    margin: 0;
+}
+
+.field-error {
+    color: #b3261e;
+    font-size: 14px;
+    margin: var(--space-3xs) 0 0;
+}
+
+.field-error:empty {
+    display: none;
+}
+
+form button {
+    align-self: flex-start;
+    background-color: var(--color-tertiary);
+    color: var(--color-primary);
+    font-family: var(--font-primary);
+    font-size: var(--font-size-a);
+    font-weight: var(--font-weight-semibold);
+    text-transform: uppercase;
+    border: none;
+    padding: var(--space-xs) var(--space-s);
+    cursor: pointer;
+}
+
+.form-feedback {
+    margin: 0;
+    font-weight: var(--font-weight-semibold);
+}
+
+form button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+@media (max-width: 768px) {
+
+    .kontakt-grid {
+        grid-template-columns: 1fr;
+        margin: var(--space-l) var(--space-s);
+        gap: var(--space-s);
+    }
+
+    .kontakt-info {
+        padding-right: 0;
+    }
+
+    .kontakt-form {
+        border-left: none;
+        border-top: 1px solid var(--color-primary);
+        padding-left: 0;
+        padding-top: var(--space-m);
+    }
+
+    .kontakt-details {
+        margin-top: var(--space-m);
+        gap: var(--space-m);
+        margin-bottom: var(--space-m);
+    }
+
+    .form-field input {
+        height: 45px;
+    }
+
+    .form-field textarea {
+        min-height: 130px;
+    }
+}
+
+</style>
+
+<script>
+    import { actions, isInputError } from "astro:actions";
+
+    const form = document.querySelector<HTMLFormElement>("#contact-form");
+    const feedback = document.querySelector<HTMLElement>(".form-feedback");
+    const button = form?.querySelector("button");
+
+    form?.addEventListener("submit", async (event) => {
+        event.preventDefault();
+
+        if (!form || !feedback || !button) return;
+
+        const formData = new FormData(form);
+        const buttonText = button.textContent;
+
+        form.querySelectorAll(".field-error").forEach((field) => {
+            field.textContent = "";
+        });
+
+        button.disabled = true;
+        button.textContent = "Sender...";
+        feedback.textContent = "";
+
+        try {
+            const { data, error } = await actions.contact(formData);
+
+            if (isInputError(error)) {
+                Object.entries(error.fields).forEach(([name, messages]) => {
+                    const field = form.querySelector(`[data-error="${name}"]`);
+
+                    if (field && messages) {
+                        field.textContent = messages[0];
+                    }
+                });
+            } else if (error) {
+                feedback.textContent = error.message;
+            } else {
+                feedback.textContent = data.success;
+                form.reset();
+            }
+        } catch {
+            feedback.textContent = "Der opstod en fejl. Prøv igen senere.";
+        } finally {
+            button.disabled = false;
+            button.textContent = buttonText;
+        }
+    });
+</script>
