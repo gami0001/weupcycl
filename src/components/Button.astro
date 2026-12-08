@@ -1,8 +1,13 @@
 ---
-const { variant = "primary", href = "/" } = Astro.props;
+const { variant = "primary", href = "/", target } = Astro.props;
 ---
 
-<a href={href} class:list={["button", variant]}>
+<a
+  href={href}
+  target={target}
+  rel={target === "_blank" ? "noopener noreferrer" : undefined}
+  class:list={["button", variant]}
+>
   <slot />
 </a>
 
