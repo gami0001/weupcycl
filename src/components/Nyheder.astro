@@ -1,0 +1,362 @@
+---
+import { fetchData } from "../lib/supabase.js";
+import Button from "./Button.astro";
+
+const images = await fetchData(
+  "website_images?name=in.(nyheder1,nyheder2,nyheder3,nyheder4)&select=*"
+);
+
+const nyheder1 = images.find(
+  (img: { name: string }) => img.name === "nyheder1"
+);
+const nyheder2 = images.find(
+  (img: { name: string }) => img.name === "nyheder2"
+);
+const nyheder3 = images.find(
+  (img: { name: string }) => img.name === "nyheder3"
+);
+const nyheder4 = images.find(
+  (img: { name: string }) => img.name === "nyheder4"
+);
+
+// Udskift med linket til projektet.
+const projektLink = "https://cdn.prod.website-files.com/689f059e0243ac8c9bd51f73/6a916f8ad1de3fac8460dce9_Pressemeddelse_WEUPCYCL%20-%2055%20millioner%20kroner%20skal%20fa%CC%8A%20skrotbiler%20ind%20i%20nye%20gr%C3%B8nne%20v%C3%A6rdik%C3%A6der.pdf";
+---
+
+<section class="nyheder">
+  <div class="nyheder-intro">
+    <h1><strong>Nyt</strong> fra WeUpcycl</h1>
+    <p>
+      Følg med i vores seneste nyheder, initiativer og udviklingen inden for
+      cirkulær økonomi.
+    </p>
+  </div>
+
+  <hr />
+
+  <article class="hovednyhed">
+    {
+      nyheder1 && (
+        <img
+          class="hovedbillede"
+          src={nyheder1.image_url}
+          alt={nyheder1.alt_text ?? ""}
+        />
+      )
+    }
+
+    <div class="nyhed-tekst">
+      <h2>
+        <strong>55 millioner</strong> kroner skal få skrotbiler ind i nye grønne
+        værdikæder
+      </h2>
+
+      <p>
+        Et nyt EU-projekt, med en samlet budgetværdi på omkring 55 millioner
+        kroner, skal accelerere den grønne omstilling ved at bringe ressourcer fra
+        udtjente biler tilbage i kredsløb. Målet er at skabe nye cirkulære
+        værdikæder, der gavner både virksomheder, klimaet og beskæftigelsen.
+      </p>
+
+    <Button href={projektLink} target="_blank">
+        Læs mere om projektet
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="14"
+          height="14"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M15 3h6v6M10 14 21 3" />
+          <path d="M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5" />
+        </svg>
+      </Button>
+    </div>
+  </article>
+
+  <hr />
+
+  <section class="ressourcer" id="ressourcer" aria-labelledby="ressourcer-titel">
+    <div class="ressourcer-tekst">
+      <div>
+        <h2 id="ressourcer-titel">
+          <strong>Ressourcer</strong> fra udtjente biler
+        </h2>
+
+        <p>
+          Vi skal få værdifulde materialer fra udtjente biler tilbage i kredsløb.
+          Gennem nye samarbejder og innovation skal ressourcer, der i dag går til
+          spilde, blive til nye produkter, forretninger og grønne arbejdspladser.
+        </p>
+      </div>
+
+      <ol class="projekt-punkter">
+        <li>55 mio. kr. til grøn omstilling i autobranchen</li>
+        <li>Skrotbiler får nyt liv i nye cirkulære værdikæder</li>
+        <li>Nye grønne forretningsmuligheder og arbejdspladser</li>
+      </ol>
+    </div>
+
+    <div class="billedgalleri">
+      {
+        nyheder4 && (
+          <img
+            class="bilbunke"
+            src={nyheder4.image_url}
+            alt={nyheder4.alt_text ?? ""}
+            loading="lazy"
+          />
+        )
+      }
+
+      {
+        nyheder3 && (
+          <img
+            class="demonteret-bil"
+            src={nyheder3.image_url}
+            alt={nyheder3.alt_text ?? ""}
+            loading="lazy"
+          />
+        )
+      }
+
+      {
+        nyheder2 && (
+          <img
+            class="bildele"
+            src={nyheder2.image_url}
+            alt={nyheder2.alt_text ?? ""}
+            loading="lazy"
+          />
+        )
+      }
+    </div>
+  </section>
+</section>
+
+<style>
+  .nyheder {
+    padding: 80px 3%;
+    color: var(--color-primary);
+  }
+
+  h1,
+  h2 {
+    margin: 0 0 24px;
+    font-weight: var(--font-weight-regular, 400);
+    text-transform: uppercase;
+  }
+
+  p {
+    margin: 0;
+  }
+
+  .nyheder-intro p {
+    max-width: 56ch;
+  }
+
+  hr {
+    border: 0;
+    border-top: 1px solid var(--color-primary);
+    margin: 48px 0 64px;
+  }
+
+  .hovednyhed {
+    display: grid;
+    grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+    gap: 48px;
+    align-items: start;
+  }
+
+  .hovedbillede {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .nyhed-tekst p {
+    margin-bottom: 28px;
+  }
+
+  .nyhed-tekst svg {
+    margin-left: 12px;
+    flex-shrink: 0;
+  }
+
+  .ressourcer {
+    display: grid;
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1fr);
+    gap: 64px;
+    align-items: stretch;
+  }
+
+  .ressourcer-tekst {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 64px;
+  }
+
+  .ressourcer-tekst p {
+    max-width: 60ch;
+  }
+
+  .projekt-punkter {
+    display: grid;
+    gap: 28px;
+    margin: 0 0 80px;
+    padding: 0;
+    list-style: none;
+    counter-reset: projekt;
+  }
+
+  .projekt-punkter li {
+    counter-increment: projekt;
+  }
+
+  .projekt-punkter li::before {
+    content: counter(projekt, decimal-leading-zero) " –";
+    display: block;
+    margin-bottom: 4px;
+    color: var(--color-tertiary);
+    font-size: 28px;
+    font-weight: 600;
+  }
+
+  .billedgalleri {
+    display: grid;
+    grid-template-columns: minmax(0, 0.86fr) minmax(0, 1fr);
+    grid-template-rows: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .billedgalleri img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    object-fit: cover;
+  }
+
+  .bilbunke {
+    grid-column: 1;
+    grid-row: 1;
+    aspect-ratio: 1.33;
+  }
+
+  .demonteret-bil {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  .bildele {
+    grid-column: 2;
+    grid-row: 1 / 3;
+  }
+
+  @media (max-width: 768px) {
+    .nyheder {
+      padding: 40px 5%;
+    }
+
+    h1,
+    h2 {
+      margin-bottom: 16px;
+    }
+
+    hr {
+      margin: 32px 0;
+    }
+
+    .hovednyhed,
+    .ressourcer {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 24px;
+    }
+
+    .ressourcer .billedgalleri {
+  order: -1;
+}
+
+    .ressourcer-tekst {
+      gap: 32px;
+    }
+
+    .projekt-punkter {
+      margin-bottom: 8px;
+      gap: 24px;
+    }
+
+    .billedgalleri {
+      gap: 12px;
+    }
+  }
+   /* .projekt-punkter li.afventer {
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+.projekt-punkter li {
+  transition:
+    opacity 0.6s ease,
+    transform 0.6s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .projekt-punkter li {
+    transition: none;
+  }
+
+  .projekt-punkter li.afventer {
+    opacity: 1;
+    transform: none;
+  }
+} */
+</style>
+
+<!-- <script>
+  function visProjektPunkter() {
+    const punkter = document.querySelectorAll<HTMLLIElement>(
+      ".projekt-punkter li"
+    );
+
+    if (
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+      !("IntersectionObserver" in window)
+    ) {
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const synlige = entries.filter((entry) => entry.isIntersecting);
+
+        synlige.forEach((entry, index) => {
+          const punkt = entry.target as HTMLLIElement;
+
+          // Punkter, som bliver synlige samtidig, kommer efter hinanden.
+          punkt.style.transitionDelay = `${index * 150}ms`;
+          punkt.classList.remove("afventer");
+          observer.unobserve(punkt);
+        });
+      },
+      { threshold: 0.2 }
+    );
+
+    punkter.forEach((punkt) => {
+      if (punkt.dataset.animationKlar) return;
+
+      punkt.dataset.animationKlar = "true";
+      punkt.classList.add("afventer");
+      observer.observe(punkt);
+    });
+  }
+
+  visProjektPunkter();
+  document.addEventListener("astro:page-load", visProjektPunkter);
+</script> -->
