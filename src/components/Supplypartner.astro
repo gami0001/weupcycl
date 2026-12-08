@@ -1,0 +1,241 @@
+---
+import { fetchData } from "../lib/supabase.js";
+
+const images = await fetchData(
+  "website_images?name=in.(supplypartner1,supplypartner2,supplypartner3,supplypartner4,supplypartner5,supplypartner6,supplypartner7)&select=*"
+);
+
+const hovedbillede = images.find(
+  (img: { name: string }) => img.name === "supplypartner1"
+);
+
+const partnere = [
+  {
+    navn: "Nordform Metal",
+    beskrivelse: "Metalindustri / Aluminium og stål",
+    billede: "supplypartner2",
+  },
+  {
+    navn: "Væv & Co.",
+    beskrivelse: "Tekstilproduktion / Tekstilrester",
+    billede: "supplypartner3",
+  },
+  {
+    navn: "Træværk Industri",
+    beskrivelse: "Træindustri / Træ og MDF",
+    billede: "supplypartner4",
+  },
+  {
+    navn: "PolyNord",
+    beskrivelse: "Plastproduktion / Plastafskær",
+    billede: "supplypartner5",
+  },
+  {
+    navn: "Korkform",
+    beskrivelse: "Korkproduktion / Gummikork",
+    billede: "supplypartner6",
+  },
+  {
+    navn: "Glasværket",
+    beskrivelse: "Glasindustri / Overskydende glas",
+    billede: "supplypartner7",
+  },
+];
+---
+
+<section class="supplypartnere">
+  <div class="partner-intro">
+    <div class="intro-tekst">
+      <h1>
+        <strong>Restmaterialer</strong> bliver til nye muligheder
+      </h1>
+
+      <p>
+        Bag de cirkulære materialer hos WeUpcycl står produktionsvirksomheder,
+        der ser potentialet i deres overskydende ressourcer.
+      </p>
+
+      <p>
+        Gennem samarbejdet med vores supplypartnere gør vi industrielle
+        restmaterialer tilgængelige for andre virksomheder. Det skaber nye
+        forretningsmuligheder og forbinder virksomheder på tværs af brancher.
+      </p>
+    </div>
+
+    {
+      hovedbillede && (
+        <img
+          class="hovedbillede"
+          src={hovedbillede.image_url}
+          alt={hovedbillede.alt_text ?? ""}
+        />
+      )
+    }
+  </div>
+
+  <hr />
+
+  <section aria-labelledby="partnere-titel">
+    <div class="partner-overskrift">
+      <h2 id="partnere-titel">
+        <strong>Virksomhederne</strong> bag materialerne
+      </h2>
+
+      <p>
+        Mød vores supplypartnere, der gør industrielle restmaterialer tilgængelige
+        for nye produktioner og anvendelser.
+      </p>
+    </div>
+
+    <div class="partner-grid">
+      {
+        partnere.map((partner) => {
+          const billede = images.find(
+            (img: { name: string }) => img.name === partner.billede
+          );
+
+          return (
+            <article class="partner-card">
+              {billede && (
+                <img
+                  src={billede.image_url}
+                  alt={billede.alt_text ?? `${partner.navn} logo`}
+                  loading="lazy"
+                />
+              )}
+
+              <h3>{partner.navn}</h3>
+              <p>{partner.beskrivelse}</p>
+            </article>
+          );
+        })
+      }
+    </div>
+  </section>
+</section>
+
+<style>
+  .supplypartnere {
+    padding: 100px 3%;
+    color: var(--color-primary);
+  }
+
+  h1,
+  h2 {
+    margin: 0 0 24px;
+    font-weight: var(--font-weight-regular, 400);
+    text-transform: uppercase;
+  }
+
+  p {
+    margin: 0;
+  }
+
+  .partner-intro {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 64px;
+    align-items: start;
+  }
+
+  .intro-tekst p {
+    max-width: 60ch;
+  }
+
+  .intro-tekst p + p {
+    margin-top: 28px;
+  }
+
+  .hovedbillede {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  hr {
+    border: 0;
+    border-top: 1px solid var(--color-primary);
+    margin: 60px 0;
+  }
+
+  .partner-overskrift {
+    margin-bottom: 32px;
+  }
+
+  .partner-overskrift p {
+    max-width: 65ch;
+  }
+
+  .partner-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    column-gap: 48px;
+    row-gap: 32px;
+  }
+
+  .partner-card img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1.4;
+    object-fit: contain;
+    margin-bottom: 12px;
+  }
+
+  .partner-card h3 {
+    margin: 0 0 4px;
+    font-size: 1rem;
+    font-weight: 600;
+  }
+
+  .partner-card p {
+    color: #220004;
+  }
+
+  @media (max-width: 1024px) {
+    .partner-intro {
+      gap: 32px;
+    }
+
+    .partner-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 32px 24px;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .supplypartnere {
+      padding: 40px 5%;
+    }
+
+    .partner-intro {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 24px;
+    }
+
+    h1,
+    h2 {
+      margin-bottom: 16px;
+    }
+
+    .intro-tekst p + p {
+      margin-top: 20px;
+    }
+
+    hr {
+      margin: 32px 0;
+    }
+
+    .partner-overskrift {
+      margin-bottom: 24px;
+    }
+
+    .partner-grid {
+      gap: 24px 16px;
+    }
+
+    .partner-card h3,
+    .partner-card p {
+      overflow-wrap: anywhere;
+    }
+  }
+</style>
