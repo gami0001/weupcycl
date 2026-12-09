@@ -2,76 +2,39 @@
 import { fetchData } from "../lib/supabase.js";
 import Button from "./Button.astro";
 
-const images = await fetchData(
-  "website_images?name=in.(nyheder1,nyheder2,nyheder3,nyheder4)&select=*"
-);
+const images = await fetchData("website_images?name=in.(nyheder1,nyheder2,nyheder3,nyheder4)&select=*");
 
-const nyheder1 = images.find(
-  (img: { name: string }) => img.name === "nyheder1"
-);
-const nyheder2 = images.find(
-  (img: { name: string }) => img.name === "nyheder2"
-);
-const nyheder3 = images.find(
-  (img: { name: string }) => img.name === "nyheder3"
-);
-const nyheder4 = images.find(
-  (img: { name: string }) => img.name === "nyheder4"
-);
+const nyheder1 = images.find((img: { name: string }) => img.name === "nyheder1");
+const nyheder2 = images.find((img: { name: string }) => img.name === "nyheder2");
+const nyheder3 = images.find((img: { name: string }) => img.name === "nyheder3");
+const nyheder4 = images.find((img: { name: string }) => img.name === "nyheder4");
 
-// Udskift med linket til projektet.
 const projektLink = "https://cdn.prod.website-files.com/689f059e0243ac8c9bd51f73/6a916f8ad1de3fac8460dce9_Pressemeddelse_WEUPCYCL%20-%2055%20millioner%20kroner%20skal%20fa%CC%8A%20skrotbiler%20ind%20i%20nye%20gr%C3%B8nne%20v%C3%A6rdik%C3%A6der.pdf";
 ---
 
 <section class="nyheder">
   <div class="nyheder-intro">
-    <h1><strong>Nyt</strong> fra WeUpcycl</h1>
-    <p>
-      Følg med i vores seneste nyheder, initiativer og udviklingen inden for
-      cirkulær økonomi.
-    </p>
+    <h1>
+      <strong>Nyt</strong> fra WeUpcycl
+    </h1>
+    <p>Følg med i vores seneste nyheder, initiativer og udviklingen inden for cirkulær økonomi.</p>
   </div>
 
   <hr />
 
-  <article class="hovednyhed">
-    {
-      nyheder1 && (
-        <img
-          class="hovedbillede"
-          src={nyheder1.image_url}
-          alt={nyheder1.alt_text ?? ""}
-        />
-      )
-    }
+  <article class="hovednyhed reveal">
+    <img class="hovedbillede" src={nyheder1?.image_url} alt={nyheder1?.alt_text ?? ""} />
 
     <div class="nyhed-tekst">
       <h2>
-        <strong>55 millioner</strong> kroner skal få skrotbiler ind i nye grønne
-        værdikæder
+        <strong>55 millioner</strong> kroner skal få skrotbiler ind i nye grønne værdikæder
       </h2>
 
-      <p>
-        Et nyt EU-projekt, med en samlet budgetværdi på omkring 55 millioner
-        kroner, skal accelerere den grønne omstilling ved at bringe ressourcer fra
-        udtjente biler tilbage i kredsløb. Målet er at skabe nye cirkulære
-        værdikæder, der gavner både virksomheder, klimaet og beskæftigelsen.
-      </p>
+      <p>Et nyt EU-projekt, med en samlet budgetværdi på omkring 55 millioner kroner, skal accelerere den grønne omstilling ved at bringe ressourcer fra udtjente biler tilbage i kredsløb. Målet er at skabe nye cirkulære værdikæder, der gavner både virksomheder, klimaet og beskæftigelsen.</p>
 
-    <Button href={projektLink} target="_blank">
+      <Button href={projektLink} target="_blank">
         Læs mere om projektet
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          width="14"
-          height="14"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="1.5"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          aria-hidden="true"
-        >
+        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M15 3h6v6M10 14 21 3" />
           <path d="M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5" />
         </svg>
@@ -81,18 +44,14 @@ const projektLink = "https://cdn.prod.website-files.com/689f059e0243ac8c9bd51f73
 
   <hr />
 
-  <section class="ressourcer" id="ressourcer" aria-labelledby="ressourcer-titel">
+  <section class="ressourcer reveal" id="ressourcer" aria-labelledby="ressourcer-titel">
     <div class="ressourcer-tekst">
       <div>
         <h2 id="ressourcer-titel">
           <strong>Ressourcer</strong> fra udtjente biler
         </h2>
 
-        <p>
-          Vi skal få værdifulde materialer fra udtjente biler tilbage i kredsløb.
-          Gennem nye samarbejder og innovation skal ressourcer, der i dag går til
-          spilde, blive til nye produkter, forretninger og grønne arbejdspladser.
-        </p>
+        <p>Vi skal få værdifulde materialer fra udtjente biler tilbage i kredsløb. Gennem nye samarbejder og innovation skal ressourcer, der i dag går til spilde, blive til nye produkter, forretninger og grønne arbejdspladser.</p>
       </div>
 
       <ol class="projekt-punkter">
@@ -103,38 +62,9 @@ const projektLink = "https://cdn.prod.website-files.com/689f059e0243ac8c9bd51f73
     </div>
 
     <div class="billedgalleri">
-      {
-        nyheder4 && (
-          <img
-            class="bilbunke"
-            src={nyheder4.image_url}
-            alt={nyheder4.alt_text ?? ""}
-            loading="lazy"
-          />
-        )
-      }
-
-      {
-        nyheder3 && (
-          <img
-            class="demonteret-bil"
-            src={nyheder3.image_url}
-            alt={nyheder3.alt_text ?? ""}
-            loading="lazy"
-          />
-        )
-      }
-
-      {
-        nyheder2 && (
-          <img
-            class="bildele"
-            src={nyheder2.image_url}
-            alt={nyheder2.alt_text ?? ""}
-            loading="lazy"
-          />
-        )
-      }
+      <img class="bilbunke" src={nyheder4?.image_url} alt={nyheder4?.alt_text ?? ""} loading="lazy" />
+      <img class="demonteret-bil" src={nyheder3?.image_url} alt={nyheder3?.alt_text ?? ""} loading="lazy" />
+      <img class="bildele" src={nyheder2?.image_url} alt={nyheder2?.alt_text ?? ""} loading="lazy" />
     </div>
   </section>
 </section>
@@ -148,7 +78,7 @@ const projektLink = "https://cdn.prod.website-files.com/689f059e0243ac8c9bd51f73
   h1,
   h2 {
     margin: 0 0 24px;
-    font-weight: var(--font-weight-regular, 400);
+    font-weight: var(--font-weight-regular);
     text-transform: uppercase;
   }
 
@@ -161,7 +91,7 @@ const projektLink = "https://cdn.prod.website-files.com/689f059e0243ac8c9bd51f73
   }
 
   hr {
-    border: 0;
+    border: none;
     border-top: 1px solid var(--color-primary);
     margin: 48px 0 64px;
   }
@@ -225,7 +155,7 @@ const projektLink = "https://cdn.prod.website-files.com/689f059e0243ac8c9bd51f73
     margin-bottom: 4px;
     color: var(--color-tertiary);
     font-size: 28px;
-    font-weight: 600;
+    font-weight: var(--font-weight-semibold);
   }
 
   .billedgalleri {
@@ -259,6 +189,31 @@ const projektLink = "https://cdn.prod.website-files.com/689f059e0243ac8c9bd51f73
     grid-row: 1 / 3;
   }
 
+  .projekt-punkter li {
+    opacity: 0;
+    transform: translateY(20px);
+    transition:
+      opacity 0.7s ease,
+      transform 0.7s ease;
+  }
+
+  .ressourcer.visible .projekt-punkter li {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .projekt-punkter li:nth-child(1) {
+    transition-delay: 0.4s;
+  }
+
+  .projekt-punkter li:nth-child(2) {
+    transition-delay: 0.6s;
+  }
+
+  .projekt-punkter li:nth-child(3) {
+    transition-delay: 0.8s;
+  }
+
   @media (max-width: 768px) {
     .nyheder {
       padding: 40px 5%;
@@ -280,8 +235,8 @@ const projektLink = "https://cdn.prod.website-files.com/689f059e0243ac8c9bd51f73
     }
 
     .ressourcer .billedgalleri {
-  order: -1;
-}
+      order: -1;
+    }
 
     .ressourcer-tekst {
       gap: 32px;
@@ -295,68 +250,11 @@ const projektLink = "https://cdn.prod.website-files.com/689f059e0243ac8c9bd51f73
     .billedgalleri {
       gap: 12px;
     }
-  }
-   /* .projekt-punkter li.afventer {
-  opacity: 0;
-  transform: translateY(20px);
-}
 
-.projekt-punkter li {
-  transition:
-    opacity 0.6s ease,
-    transform 0.6s ease;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .projekt-punkter li {
-    transition: none;
-  }
-
-  .projekt-punkter li.afventer {
-    opacity: 1;
-    transform: none;
-  }
-} */
-</style>
-
-<!-- <script>
-  function visProjektPunkter() {
-    const punkter = document.querySelectorAll<HTMLLIElement>(
-      ".projekt-punkter li"
-    );
-
-    if (
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
-      !("IntersectionObserver" in window)
-    ) {
-      return;
+    .projekt-punkter li {
+      opacity: 1;
+      transform: none;
+      transition: none;
     }
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const synlige = entries.filter((entry) => entry.isIntersecting);
-
-        synlige.forEach((entry, index) => {
-          const punkt = entry.target as HTMLLIElement;
-
-          // Punkter, som bliver synlige samtidig, kommer efter hinanden.
-          punkt.style.transitionDelay = `${index * 150}ms`;
-          punkt.classList.remove("afventer");
-          observer.unobserve(punkt);
-        });
-      },
-      { threshold: 0.2 }
-    );
-
-    punkter.forEach((punkt) => {
-      if (punkt.dataset.animationKlar) return;
-
-      punkt.dataset.animationKlar = "true";
-      punkt.classList.add("afventer");
-      observer.observe(punkt);
-    });
   }
-
-  visProjektPunkter();
-  document.addEventListener("astro:page-load", visProjektPunkter);
-</script> -->
+</style>
