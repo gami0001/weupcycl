@@ -1,0 +1,269 @@
+---
+const { variant = "default" } = Astro.props;
+const isFooter = variant === "footer";
+
+const path = Astro.url.pathname;
+const isSupplier = path.startsWith("/supplier");
+
+const emailId = isFooter ? "footer-newsletter-email" : "newsletter-email";
+---
+
+<section class:list={["newsletter", { "newsletter-footer": isFooter }]}>
+    <div class="newsletter-content">
+
+        {isFooter ? (
+            <h3>Tilmeld dig vores nyhedsbrev</h3>
+        ) : (
+            <h2><span class="semibold">Hold</span> dig opdateret</h2>
+        )}
+
+        <p>
+            {isFooter
+                ? "Få inspiration, nye materialer og nyheder direkte i din indbakke."
+                : "Få ny viden om restmaterialer, inspiration til cirkulære løsninger og de seneste nyheder fra WeUpcycl direkte i din indbakke."}
+        </p>
+
+        <form class="newsletter-form" novalidate>
+
+            <input
+                type="hidden"
+                name="customer_type"
+                value={isSupplier ? "supplier" : "aftager"}
+            />
+
+            <div class="newsletter-row">
+                <div class="form-field">
+                    {!isFooter && <label for={emailId}>E-mail</label>}
+                    <input
+                        type="email"
+                        id={emailId}
+                        name="email"
+                        placeholder={isFooter ? "Din e-mailadresse" : undefined}
+                        aria-label="E-mailadresse"
+                        required
+                    />
+                    <p class="field-error" data-error="email"></p>
+                </div>
+                <button type="submit" class="newsletter-button">Tilmeld dig</button>
+            </div>
+        </form>
+        <p class="form-feedback" aria-live="polite"></p>
+    </div>
+</section>
+
+<style>
+    .newsletter {
+        margin-bottom: var(--space-3xl);
+    }
+
+    .newsletter-content {
+        max-width: 800px;
+        margin: 0 auto;
+    }
+
+    .semibold {
+        font-weight: var(--font-weight-semibold);
+    }
+
+    .newsletter h2 {
+        font-size: var(--font-size-h1);
+        font-weight: var(--font-weight-regular);
+        text-transform: uppercase;
+        margin: 0 0 var(--space-xs);
+        color: var(--color-primary);
+    }
+
+    .newsletter-content > p {
+        margin: 0;
+    }
+
+    form {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-xs);
+        margin-top: var(--space-m);
+    }
+
+    .newsletter-row {
+        display: flex;
+        align-items: flex-start;
+        gap: var(--space-s);
+    }
+
+    .form-field {
+        display: flex;
+        flex-direction: column;
+        flex: 1;
+        min-width: 0;
+    }
+
+    .form-field label {
+        font-size: var(--font-size-p);
+        line-height: 24px;
+    }
+
+    .form-field input {
+        width: 100%;
+        height: 50px;
+        box-sizing: border-box;
+        border: 1px solid var(--color-primary);
+        background-color: transparent;
+        color: var(--color-primary);
+        font-family: var(--font-primary);
+        font-size: var(--font-size-p);
+        padding: var(--space-2xs);
+    }
+
+    .newsletter-button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        height: 50px;
+        margin-top: 24px;
+        box-sizing: border-box;
+        padding: 12px 20px;
+        font-family: inherit;
+        font-size: 14px;
+        font-weight: var(--font-weight-semibold);
+        text-transform: uppercase;
+        background-color: var(--color-tertiary);
+        border: 2px solid var(--color-tertiary);
+        color: var(--color-primary);
+        cursor: pointer;
+        white-space: nowrap;
+        transition: 0.2s ease;
+    }
+
+    .newsletter-button:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+    }
+
+    .field-error {
+        color: #b3261e;
+        font-size: 14px;
+        margin: var(--space-3xs) 0 0;
+    }
+
+    .field-error:empty {
+        display: none;
+    }
+
+    .newsletter-content .form-feedback {
+        margin-top: var(--space-xs);
+        font-weight: var(--font-weight-semibold);
+    }
+
+    .form-feedback:empty {
+        display: none;
+    }
+
+    .newsletter-footer {
+        margin-top: var(--space-m);
+        margin-bottom: 0;
+        padding: 0;
+    }
+
+    .newsletter-footer .newsletter-content {
+        width: fit-content;
+        max-width: 100%;
+        margin: 0;
+    }
+    .newsletter-footer h3 {
+        font-size: var(--font-size-h3);
+        font-weight: var(--font-weight-semibold);
+        text-transform: uppercase;
+        margin: 0 0 var(--space-3xs);
+    }
+
+    .newsletter-footer form {
+        margin-top: var(--space-xs);
+    }
+
+    .newsletter-footer .newsletter-row {
+        gap: var(--space-3xs);
+    }
+
+    .newsletter-footer .newsletter-button {
+        margin-top: 0;
+    }
+
+    @media (max-width: 768px) {
+        .newsletter {
+            padding: var(--space-2xl) var(--space-s);
+        }
+
+        .newsletter h2 {
+            font-size: var(--font-size-h2);
+        }
+
+        .newsletter-row {
+            flex-direction: column;
+            gap: var(--space-xs);
+        }
+
+        .form-field {
+            width: 100%;
+        }
+
+        .newsletter-button {
+            margin-top: 0;
+        }
+
+        .newsletter-footer {
+            padding: 0;
+        }
+    }
+</style>
+
+<script>
+    import { actions, isInputError } from "astro:actions";
+
+    const forms = document.querySelectorAll<HTMLFormElement>(".newsletter-form");
+
+    forms.forEach((form) => {
+        const feedback = form.parentElement?.querySelector<HTMLElement>(".form-feedback");
+        const button = form.querySelector("button");
+
+        form.addEventListener("submit", async (event) => {
+            event.preventDefault();
+
+            if (!feedback || !button) return;
+
+            const formData = new FormData(form);
+            const buttonText = button.textContent;
+
+            form.querySelectorAll(".field-error").forEach((field) => {
+                field.textContent = "";
+            });
+
+            button.disabled = true;
+            button.textContent = "Tilmelder...";
+            feedback.textContent = "";
+
+            try {
+                const { data, error } = await actions.newsletter(formData);
+
+                if (isInputError(error)) {
+                    Object.entries(error.fields).forEach(([name, messages]) => {
+                        const field = form.querySelector(`[data-error="${name}"]`);
+
+                        if (field && messages) {
+                            field.textContent = messages[0];
+                        }
+                    });
+                } else if (error) {
+                    feedback.textContent = error.message;
+                } else {
+                    feedback.textContent = data.success;
+                    form.reset();
+                }
+            } catch {
+                feedback.textContent = "Der opstod en fejl. Prøv igen senere.";
+            } finally {
+                button.disabled = false;
+                button.textContent = buttonText;
+            }
+        });
+    });
+</script>

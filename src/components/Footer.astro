@@ -1,5 +1,6 @@
 ---
 import { fetchData } from "../lib/supabase.js";
+import Nyhedsbrev from "./Nyhedsbrev.astro";
 
 const logoImages = await fetchData("website_images?name=eq.logo_moerk&select=*");
 const linkImages = await fetchData("website_images?name=eq.external_link&select=*");
@@ -13,9 +14,12 @@ const isSupplier = path.startsWith("/supplier");
   <div>
     <div class="footer-top">
         <div class="footer-logo">
-            <a href={isSupplier ? "/supplier/" : "/"}><img class="logo" src={logo?.image_url} alt={logo?.alt_text || "WeUpcycl"} /></a>
+            <a href={isSupplier ? "/supplier/" : "/"}>
+            <img class="logo" src={logo?.image_url} alt={logo?.alt_text || "WeUpcycl"} />
+            </a>
             <p>Vi forbinder virksomheder og giver materialer nye muligheder.</p>
-        </div>
+        <Nyhedsbrev variant="footer" />
+    </div>
         <div  class="footer-links">
             <h2>Udforsk</h2>
             <a href="/materialer">Find materialer</a>
@@ -50,9 +54,9 @@ const isSupplier = path.startsWith("/supplier");
 
   .footer-top {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: 2fr 1fr 1fr;
     gap: var(--space-l);
-    padding-bottom: var(--space-s);
+    padding-bottom: var(--space-m);
   }
 
   .footer-logo p {
