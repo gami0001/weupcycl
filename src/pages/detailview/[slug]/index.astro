@@ -47,12 +47,12 @@ const headingRegular = titleWords.slice(1).join(" ");
 <Layout>
   <section class="detailview">
     <div class="product-gallery">
-      <img id="main-image" class="main-image" src={material.image_url} alt={material.alt_text} />
+      <img id="main-image" class="main-image" src={material.image_url} alt={material.alt_text} width="900" height="600" fetchpriority="high" loading="eager" />
 
       <div class="thumbnails">
         {productImages.map((image: any) => (
           <button class="thumbnail" data-image={image.image_url} data-alt={image.alt_text} aria-label={`Vis ${image.alt_text}`}>
-            <img src={image.image_url} alt={image.alt_text} />
+            <img src={image.image_url} alt={image.alt_text} width="300" height="200" fetchpriority="low" />
           </button>
         ))}
       </div>
@@ -111,11 +111,11 @@ const headingRegular = titleWords.slice(1).join(" ");
 
   .main-image {
     width: 100%;
+    height: auto;
     aspect-ratio: 3 / 2;
     object-fit: cover;
     display: block;
   }
-
   .thumbnails {
     display: flex;
     gap: 16px;
@@ -132,6 +132,7 @@ const headingRegular = titleWords.slice(1).join(" ");
 
   .thumbnail img {
     width: 100%;
+    height: auto;
     aspect-ratio: 3 / 2;
     object-fit: cover;
     display: block;
