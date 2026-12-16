@@ -2,12 +2,7 @@
 const { variant = "primary", href = "/", target } = Astro.props;
 ---
 
-<a
-  href={href}
-  target={target}
-  rel={target === "_blank" ? "noopener noreferrer" : undefined}
-  class:list={["button", variant]}
->
+<a href={href} target={target} rel={target === "_blank" ? "noopener noreferrer" : undefined} class:list={["button", variant]}>
   <slot />
 </a>
 
@@ -33,10 +28,31 @@ const { variant = "primary", href = "/", target } = Astro.props;
     color: var(--color-primary);
   }
 
+  .primary:hover {
+    background-color: var(--color-tertiary-hover);
+    border-color: var(--color-tertiary-hover);
+  }
+
+  .primary:active {
+    background-color: var(--color-tertiary-pressed);
+    border-color: var(--color-tertiary-pressed);
+  }
+
   .secondary {
     background-color: transparent;
     border-color: var(--color-tertiary);
     color: var(--color-tertiary);
+  }
+
+  .secondary:hover {
+    background-color: var(--color-tertiary);
+    color: var(--color-primary);
+  }
+
+  .secondary:active {
+    background-color: var(--color-tertiary-hover);
+    border-color: var(--color-tertiary-hover);
+    color: var(--color-primary);
   }
 
   .tertiary {
@@ -45,9 +61,29 @@ const { variant = "primary", href = "/", target } = Astro.props;
     color: var(--color-primary);
   }
 
+  .tertiary:hover {
+    background-color: var(--color-secondary);
+    color: var(--color-quaternary);
+  }
+
+  .tertiary:active {
+    background-color: var(--color-primary);
+    border-color: var(--color-primary);
+    color: var(--color-quaternary);
+  }
+
   .quaternary {
     background-color: transparent;
     border-color: var(--color-tertiary);
     color: var(--color-primary);
+  }
+
+  .quaternary:hover {
+    background-color: var(--color-tertiary);
+  }
+
+  .quaternary:active {
+    background-color: var(--color-tertiary-hover);
+    border-color: var(--color-tertiary-hover);
   }
 </style>

@@ -2,21 +2,27 @@
   /* Font  */
   --font-primary: "Poppins", sans-serif;
 
-  /* Font sizes */
+  /* Font størrelser */
   --font-size-h1: clamp(40px, 5vw, 48px);
   --font-size-h2: 30px;
   --font-size-h3: 16px;
   --font-size-p: 16px;
   --font-size-a: 16px;
 
-  /* Font weights */
+  /* Farver  */
+  --color-primary: #220004;
+  --color-secondary: #470008;
+  --color-tertiary: #cddb8b;
+  --color-quaternary: #fffffc;
+  --color-tertiary-hover: #a0b153;
+  --color-tertiary-pressed: #89993e;
+  --color-error: #ff0000;
+
+  /* Font tykkelser */
   --font-weight-regular: 400;
   --font-weight-semibold: 600;
 
-  /* Line height */
-  --line-height-p: 1.6;
-
-  /* ==== Spacing ==== */
+  /*  Spacing  */
   --space-3xs: clamp(0.3125rem, 0.3125rem + 0vw, 0.3125rem);
   --space-2xs: clamp(0.5625rem, 0.5313rem + 0.125vw, 0.625rem);
   --space-xs: clamp(0.875rem, 0.8438rem + 0.125vw, 0.9375rem);
@@ -28,10 +34,6 @@
   --space-3xl: clamp(6.75rem, 6.375rem + 1.5vw, 7.5rem);
   --space-4xl: clamp(10rem, 9.5rem + 2vw, 11rem);
   --space-5xl: clamp(10.75rem, 10.5rem + 1.8vw, 11.75rem);
-
-  /* ==== Colors ==== */
-  --color-primary: #220004;
-  --color-secondary: #470008;
-  --color-tertiary: #cddb8b;
-  --color-quaternary: #fffffc;
+  /* Linje højde */
+  --line-height-p: 1.6;
 }
