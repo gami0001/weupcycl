@@ -188,10 +188,9 @@ const materials = await fetchData("materials?select=*&order=id.asc");
   const grid = document.querySelector(".materials-grid");
   const loadMoreButton = document.querySelector<HTMLButtonElement>("#load-more-button");
 
-  let activeFilter = "Alle";
+  let activeFilter = sessionStorage.getItem("activeFilter") || "Alle";
   let visibleCount = 8;
 
-  // Filtrering
   buttons.forEach((btn) => {
     btn.addEventListener("click", filterKlik);
   });
@@ -208,6 +207,7 @@ const materials = await fetchData("materials?select=*&order=id.asc");
     button.setAttribute("aria-pressed", "true");
 
     activeFilter = button.dataset.filter || "Alle";
+    sessionStorage.setItem("activeFilter", activeFilter);
     visibleCount = 8;
 
     showFiltered(activeFilter);
@@ -237,7 +237,6 @@ const materials = await fetchData("materials?select=*&order=id.asc");
     }
   }
 
-  // Sortering
   sortSelect?.addEventListener("change", sortMaterials);
 
   function sortMaterials() {
@@ -258,7 +257,6 @@ const materials = await fetchData("materials?select=*&order=id.asc");
     showFiltered(activeFilter);
   }
 
-  // Se mere
   loadMoreButton?.addEventListener("click", showMore);
 
   function showMore() {
@@ -266,5 +264,12 @@ const materials = await fetchData("materials?select=*&order=id.asc");
     showFiltered(activeFilter);
   }
 
-  showFiltered("Alle");
+  buttons.forEach((btn) => {
+    const isActive = btn.dataset.filter === activeFilter;
+
+    btn.classList.toggle("active", isActive);
+    btn.setAttribute("aria-pressed", String(isActive));
+  });
+
+  showFiltered(activeFilter);
 </script>

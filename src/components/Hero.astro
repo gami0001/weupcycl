@@ -40,12 +40,21 @@ const heroImage = images[0];
     display: block;
   }
 
+  .hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.2);
+    pointer-events: none;
+    z-index: 1;
+  }
   .hero-content {
     position: absolute;
     top: 50%;
     left: 3%;
     right: 3%;
     color: var(--color-quaternary);
+    z-index: 2;
   }
 
   .eyebrow {
